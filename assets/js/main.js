@@ -76,14 +76,14 @@
       <div class="product-body">
         <span class="product-cat">${esc(catName(p.cat))}</span>
         <h3>${esc(p.name)}</h3>
-        <p class="product-code">Ürün kodu: ${esc(p.code)}</p>
-        <ul class="spec-list">
-          <li><b>${esc(p.w)}</b><span>Güç</span></li>
-          <li><b>${esc(p.lm)}</b><span>Lümen</span></li>
-          <li><b>${esc(p.cct)}</b><span>Renk</span></li>
-          <li><b>${esc(p.ip)}</b><span>Koruma</span></li>
-        </ul>
-        <a class="btn btn-outline btn-sm btn-block" href="iletisim.html?urun=${encodeURIComponent(p.code + ' – ' + p.name)}">Teklif İste</a>
+        ${p.code ? `<p class="product-code">Ürün kodu: ${esc(p.code)}</p>` : ''}
+        ${p.w || p.lm || p.cct || p.ip ? `<ul class="spec-list">
+          <li><b>${esc(p.w || '–')}</b><span>Güç</span></li>
+          <li><b>${esc(p.lm || '–')}</b><span>Lümen</span></li>
+          <li><b>${esc(p.cct || '–')}</b><span>Renk</span></li>
+          <li><b>${esc(p.ip || '–')}</b><span>Koruma</span></li>
+        </ul>` : ''}
+        <a class="btn btn-outline btn-sm btn-block" href="iletisim.html?urun=${encodeURIComponent(p.code ? p.code + ' – ' + p.name : p.name)}">Teklif İste</a>
       </div>
     </article>`;
 

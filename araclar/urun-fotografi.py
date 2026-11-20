@@ -5,20 +5,25 @@
   - Siyah / koyu renkli ürün  -> AÇIK GRİ zemin
   (ürünün rengi otomatik ölçülür, istenirse --zemin ile elle seçilir)
 
-Kullanım:
-    python3 araclar/urun-fotografi.py KAYNAK HEDEF [--zemin otomatik|koyu|acik] [--esik 60] [--yz]
+Kullanım (yapay zekâ ile arka plan silme için .venv içindeki Python kullanılır):
+    .venv/bin/python araclar/urun-fotografi.py KAYNAK HEDEF [--zemin otomatik|koyu|acik] [--klasik] [--esik 60]
+
+Kurulum (bir kez):
+    python3 -m venv .venv && .venv/bin/pip install "rembg[cpu]"
+    İlk çalıştırmada yapay zekâ modeli (~180 MB) .venv/rembg-modeller/ içine iner.
 
 Örnekler:
     # Tek fotoğraf
-    python3 araclar/urun-fotografi.py gorseller-orijinal/urunler/aura.jpg gorseller/urunler/aura-sarkit-40.webp
+    .venv/bin/python araclar/urun-fotografi.py gorseller-orijinal/urunler/aura.jpg gorseller/urunler/aura-sarkit-40.webp
 
     # Bir klasördeki bütün fotoğraflar (dosya adları web'e uygun hâle getirilir)
-    python3 araclar/urun-fotografi.py gorseller-orijinal/urunler/ gorseller/urunler/
+    .venv/bin/python araclar/urun-fotografi.py gorseller-orijinal/urunler/ gorseller/urunler/
 
 Yapılanlar:
-  1. Arka plan silinir. Varsayılan yöntem düz (tek renk / hafif gölgeli) zeminlerde çalışır:
-     kenarlardan başlayıp zemine benzeyen pikselleri temizler. Karışık zeminli fotoğraflar
-     için --yz kullanın (rembg kurulu olmalı: pip install "rembg[cpu]").
+  1. Arka plan silinir. rembg kuruluysa yapay zekâ (ISNet modeli) ürünü şeklinden tanıyıp keser;
+     beyaz zemindeki beyaz ürün gibi zor durumlarda da çalışır. Kurulu değilse ya da --klasik
+     verilirse, düz zeminlerde çalışan renk farkı yöntemi kullanılır.
+     Her iki yöntemde de karenin üstünü boydan boya kaplayan ray silinir, küçük kalıntılar atılır.
   2. Ürün kırpılır; kontrast, beyaz dengesi, canlılık ve netlik hafifçe iyileştirilir.
   3. 1600x1200 (4:3, sitedeki kartlarla aynı oran) stüdyo zeminine ortalanır, altına yumuşak gölge eklenir.
   4. WebP olarak kaydedilir; yanına telefonlar için -800 sürümü yazılır (gorsel-kucult.py ile aynı düzen).
@@ -38,6 +43,9 @@ KUCUK_GENISLIK = 800        # Telefon sürümü
 HEDEF_BOYUT = 300 * 1024    # En fazla 300 KB
 MASKE_GENISLIK = 900        # Arka plan maskesi bu genişlikte hesaplanır (hız için)
 UZANTILAR = (".jpg", ".jpeg", ".png", ".webp", ".heic", ".tif", ".tiff", ".bmp")
+YZ_MODEL = "isnet-general-use"
+# Model dosyası depo içinde, git dışında dursun (.venv/ .gitignore'da)
+os.environ.setdefault("U2NET_HOME", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".venv", "rembg-modeller"))
 
 ZEMINLER = {
     # merkez rengi, kenar rengi, gölge koyuluğu
@@ -59,19 +67,39 @@ def maske_duz_zemin(gorsel, esik):
     adim = max(8, min(w, h) // 30)
     tohumlar = [(x, 0) for x in range(0, w, adim)] + [(x, h - 1) for x in range(0, w, adim)] \
              + [(0, y) for y in range(0, h, adim)] + [(w - 1, y) for y in range(0, h, adim)]
+    # Kenara değen ürün parçalarından (ray, kablo) dolum başlamasın: yalnız zemin rengine
+    # benzeyen tohumlar kullanılır. Zemin rengi = kenar piksellerinin medyanı.
+    kenar = [kucuk.getpixel(xy) for xy in tohumlar]
+    zemin = tuple(sorted(c[i] for c in kenar)[len(kenar) // 2] for i in range(3))
+    uzak = lambda c: sum(abs(c[i] - zemin[i]) for i in range(3)) > esik * 2.5
     calisma = kucuk.copy()
     for xy in tohumlar:
-        if calisma.getpixel(xy) != isaret:
+        renk = calisma.getpixel(xy)
+        if renk != isaret and not uzak(renk):
             ImageDraw.floodfill(calisma, xy, isaret, thresh=esik)
 
     # İşaret rengine boyanan pikseller zemin (0), geri kalanı ürün (255)
     fark = ImageChops.difference(calisma, Image.new("RGB", (w, h), isaret))
     maske = fark.convert("L").point(lambda v: 0 if v == 0 else 255)
+    maske = ray_kes(maske)
     # Küçük lekeleri temizle, ürüne ait olmayan adacıkları at, kenarı yumuşat
     maske = maske.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))
     maske = ImageChops.multiply(maske, buyuk_parcalar(maske))
     maske = maske.resize(gorsel.size, Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
     return maske
+
+
+def ray_kes(maske):
+    """Ray spot fotoğraflarında karenin üstünü boydan boya kaplayan rayı siler;
+    ürünün rayla birleşen adaptörü kalır. Yalnız üst %30'daki, genişliğin %60'ından
+    fazlasını kaplayan satırlara dokunur."""
+    w, h = maske.size
+    veri = bytearray(maske.tobytes())
+    for y in range(int(h * 0.3)):
+        satir = veri[y * w:(y + 1) * w]
+        if satir.count(255) > w * 0.6:
+            veri[y * w:(y + 1) * w] = bytes(w)
+    return Image.frombytes("L", (w, h), bytes(veri))
 
 
 def buyuk_parcalar(maske, oran=0.03):
@@ -104,12 +132,32 @@ def buyuk_parcalar(maske, oran=0.03):
     return tut.resize(maske.size, Image.NEAREST).filter(ImageFilter.MaxFilter(7))
 
 
-def maske_yz(gorsel):
+_oturum = None
+
+
+def yz_var():
     try:
-        from rembg import remove
+        import rembg  # noqa: F401
+        return True
     except ImportError:
-        sys.exit("--yz için rembg gerekli:  pip install \"rembg[cpu]\"")
-    return remove(gorsel).split()[-1]
+        return False
+
+
+def maske_yz(gorsel):
+    """Yapay zekâ ile ürün maskesi; sonra ray ve kalıntı temizliği."""
+    global _oturum
+    from rembg import new_session, remove
+    if _oturum is None:
+        _oturum = new_session(YZ_MODEL)
+    alfa = remove(gorsel, session=_oturum, only_mask=True)
+    if alfa.mode != "L":
+        alfa = alfa.convert("L")
+    # Temizlik küçük boyutta yapılır, sonuç tam boy alfaya uygulanır
+    oran = min(1.0, MASKE_GENISLIK / gorsel.width)
+    k = alfa.resize((max(1, round(gorsel.width * oran)), max(1, round(gorsel.height * oran))), Image.LANCZOS)
+    k = ray_kes(k.point(lambda a: 255 if a > 100 else 0))
+    k = ImageChops.multiply(k, buyuk_parcalar(k)).filter(ImageFilter.MaxFilter(5))
+    return ImageChops.multiply(alfa, k.resize(gorsel.size, Image.LANCZOS))
 
 
 def zemin_duz_mu(gorsel):
@@ -263,19 +311,19 @@ def dosya_adi(ad):
 
 
 # ---------------------------------------------------------------- ana akış
-def isle(kaynak, hedef, zemin="otomatik", esik=60, yz=False):
+def isle(kaynak, hedef, zemin="otomatik", esik=60, yz=True):
     gorsel = ImageOps.exif_transpose(Image.open(kaynak)).convert("RGB")
 
     if not yz:
         duz, sapma = zemin_duz_mu(gorsel)
         if not duz:
             print(f"  ! {os.path.basename(kaynak)}: zemin düz görünmüyor (sapma {sapma:.0f}). "
-                  "Sonuç kötüyse --yz ile deneyin.")
+                  "Sonuç kötüyse rembg kurun (bkz. Kurulum).")
     maske = maske_yz(gorsel) if yz else maske_duz_zemin(gorsel, esik)
 
     kutu = maske.point(lambda a: 255 if a > 40 else 0).getbbox()
     if not kutu:
-        print(f"  ! {os.path.basename(kaynak)}: ürün bulunamadı (zemin ile ürün çok benzer olabilir). --esik düşürün ya da --yz kullanın.")
+        print(f"  ! {os.path.basename(kaynak)}: ürün bulunamadı (zemin ile ürün çok benzer olabilir). --esik düşürün ya da rembg kurun.")
         return
     pay = 6
     kutu = (max(0, kutu[0] - pay), max(0, kutu[1] - pay), min(gorsel.width, kutu[2] + pay), min(gorsel.height, kutu[3] + pay))
@@ -297,8 +345,10 @@ def main():
                     help="koyu = beyaz ürünler için, acik = siyah ürünler için (varsayılan: otomatik)")
     ap.add_argument("--esik", type=int, default=60,
                     help="Zemin silme hassasiyeti (varsayılan 60). Zemin kalıyorsa artırın, ürün siliniyorsa azaltın.")
-    ap.add_argument("--yz", action="store_true", help="Arka planı yapay zekâ ile sil (rembg gerekir)")
+    ap.add_argument("--klasik", action="store_true", help="Yapay zekâ yerine renk farkı yöntemini kullan")
     a = ap.parse_args()
+    a.yz = not a.klasik and yz_var()
+    print("Arka plan silme:", "yapay zekâ (" + YZ_MODEL + ")" if a.yz else "renk farkı (klasik)")
 
     if os.path.isdir(a.kaynak):
         dosyalar = sorted(f for f in os.listdir(a.kaynak) if f.lower().endswith(UZANTILAR))

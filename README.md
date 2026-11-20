@@ -39,16 +39,25 @@ araclar/
   (ürün rengi otomatik ölçülür; `--zemin koyu` ya da `--zemin acik` ile elle seçilebilir).
 - 1600×1200 (kartlarla aynı 4:3 oran) WebP + telefon için `-800` sürümü yazar.
 
-```bash
-# Klasördeki tüm fotoğraflar (dosya adları web'e uygun hâle getirilir: "Aura Sarkıt.jpg" -> aura-sarkit.webp)
-python3 araclar/urun-fotografi.py gorseller-orijinal/urunler/ gorseller/urunler/
+Arka plan yapay zekâ (rembg, ISNet modeli) ile silinir; beyaz zemindeki beyaz ürünler ve renkli
+duvar önündeki ray spotlar da temiz çıkar. Bir kez kurulum gerekir (git'e girmeyen `.venv/` klasörüne):
 
-# Tek fotoğraf, zemini elle seçerek
-python3 araclar/urun-fotografi.py gorseller-orijinal/urunler/aura.jpg gorseller/urunler/aura-sarkit-40.webp --zemin koyu
+```bash
+python3 -m venv .venv && .venv/bin/pip install "rembg[cpu]"
 ```
 
-Zemin tam silinmiyorsa `--esik 80`, ürünün kenarı yeniyorsa `--esik 40` deneyin. Arka planı karışık
-fotoğraflar için `--yz` (yapay zekâ ile silme; `pip install "rembg[cpu]"` gerekir).
+İlk çalıştırmada model (~180 MB) `.venv/rembg-modeller/` içine iner. Fotoğraf başına ~10 sn sürer.
+
+```bash
+# Klasördeki tüm fotoğraflar (dosya adları web'e uygun hâle getirilir: "Aura Sarkıt.jpg" -> aura-sarkit.webp)
+.venv/bin/python araclar/urun-fotografi.py gorseller-orijinal/urunler/ gorseller/urunler/
+
+# Tek fotoğraf, zemini elle seçerek
+.venv/bin/python araclar/urun-fotografi.py gorseller-orijinal/urunler/aura.jpg gorseller/urunler/aura-sarkit-40.webp --zemin koyu
+```
+
+rembg kurulu değilse (ya da `--klasik` verilirse) düz zeminlerde çalışan renk farkı yöntemi kullanılır;
+orada zemin tam silinmiyorsa `--esik 80`, ürünün kenarı yeniyorsa `--esik 40` deneyin.
 
 **Çekim önerisi:** düz ve ürünle zıt renkte zemin (beyaz ürün → koyu zemin, siyah ürün → açık zemin),
 yumuşak ışık, ürünün tamamı kadrajda.
@@ -79,7 +88,9 @@ Ardından http://localhost:5510 adresini açın.
 ## Yapılacaklar
 
 - [ ] Telefon, e-posta, tam adresler (Bayrampaşa / Şişhane), WhatsApp ve sosyal medya bilgilerini güncelle (4 HTML dosyasının header/footer'ı)
-- [ ] Ürün ve proje fotoğraflarını `gorseller/` altına WebP olarak ekle
+- [x] İlk 10 ürünün fotoğrafları eklendi (ray spot + gömme spot)
+- [ ] Bu ürünlerin kodları ve teknik değerleri (`data.js` → TODO)
+- [ ] Diğer kategorilerin gerçek ürünleri ve proje fotoğrafları
 - [ ] `data.js` içindeki örnek ürün ve projeleri gerçek verilerle değiştir
 - [ ] Proje illüstrasyonlarını gerçek fotoğraflarla değiştir
 - [ ] İletişim formunu bir backend'e bağla (`main.js` → `TASLAK` yorumu)

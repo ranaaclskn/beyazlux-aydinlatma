@@ -39,14 +39,25 @@ const CATEGORIES = [
 
 /* tone: 'warm' (sıcak beyaz) veya 'cool' (gün ışığı) — kart arka planını belirler */
 const PRODUCTS = [
-  { code: 'BLX-SR-40', name: 'Aura Sarkıt Ø40', cat: 'sarkit', w: '32W', lm: '3600', cct: '3000K', ip: 'IP20', tone: 'warm', badge: 'Yeni', featured: true },
+  /* ---- Gerçek ürünler (fotoğraflar 04.11.2026 WhatsApp çekimleri, araclar/urun-fotografi.py ile işlendi) ----
+     TODO: ürün kodları (BL.xxxx), güç / lümen / renk sıcaklığı / IP değerleri. Teknik değer
+     girilmeyen kartta özellik satırı gizlenir. */
+  { code: 'BL.1010.P', name: 'Kanatlı Ray Spot – Beyaz', cat: 'ray', gorsel: 'urunler/kanatli-ray-spot-beyaz-bl1010p.webp', featured: true },
+  { code: '', name: 'Kanatlı Ray Spot – Siyah', cat: 'ray', gorsel: 'urunler/kanatli-ray-spot-siyah.webp', featured: true },
+  { code: '', name: 'Oval Gövdeli Ray Spot – Beyaz', cat: 'ray', gorsel: 'urunler/kanatli-ray-spot-oval-beyaz.webp' },
+  { code: '', name: 'Oval Gövdeli Ray Spot – Siyah', cat: 'ray', gorsel: 'urunler/kanatli-ray-spot-oval-siyah.webp' },
+  { code: '', name: 'Kanatlı Ray Spot – Koyu Renk', cat: 'ray', gorsel: 'urunler/kanatli-ray-spot-koyu.webp' },
+  { code: '', name: 'Silindir Ray Spot', cat: 'ray', gorsel: 'urunler/silindir-ray-spot.webp' },
+  { code: '', name: 'Uzun Silindir Ray Spot', cat: 'ray', gorsel: 'urunler/uzun-silindir-ray-spot.webp' },
+  { code: '', name: 'Yönlendirilebilir Gömme Spot – Yuvarlak', cat: 'spot', gorsel: 'urunler/yonlendirilebilir-gomme-spot-yuvarlak.webp', featured: true },
+  { code: '', name: 'Yönlendirilebilir Gömme Spot – Kare', cat: 'spot', gorsel: 'urunler/yonlendirilebilir-gomme-spot-kare.webp', featured: true },
+  { code: '', name: 'Eğilebilir Gömme Spot (Gimbal)', cat: 'spot', gorsel: 'urunler/egilebilir-gomme-spot.webp' },
+
+  /* ---- Aşağıdakiler ÖRNEK veridir (gerçek ürün ve fotoğraf gelince değiştirin) ---- */
+  { code: 'BLX-SR-40', name: 'Aura Sarkıt Ø40', cat: 'sarkit', w: '32W', lm: '3600', cct: '3000K', ip: 'IP20', tone: 'warm' },
   { code: 'BLX-SR-60R', name: 'Halo Ring Ø60', cat: 'sarkit', w: '48W', lm: '5200', cct: '3/4K', ip: 'IP20', tone: 'warm' },
-  { code: 'BLX-GS-10', name: 'Dot Gömme Spot 10', cat: 'spot', w: '10W', lm: '950', cct: '2700K', ip: 'IP44', tone: 'warm' },
-  { code: 'BLX-GS-15A', name: 'Deep Antiglare 15', cat: 'spot', w: '15W', lm: '1400', cct: '3000K', ip: 'IP20', tone: 'warm', badge: 'Çok satan', featured: true },
-  { code: 'BLX-LN-120', name: 'Line 120 Lineer', cat: 'lineer', w: '40W', lm: '4800', cct: '4000K', ip: 'IP20', tone: 'cool', featured: true },
+  { code: 'BLX-LN-120', name: 'Line 120 Lineer', cat: 'lineer', w: '40W', lm: '4800', cct: '4000K', ip: 'IP20', tone: 'cool' },
   { code: 'BLX-LN-UD', name: 'Line Up & Down', cat: 'lineer', w: '60W', lm: '7200', cct: '4000K', ip: 'IP20', tone: 'cool' },
-  { code: 'BLX-RS-30', name: 'Track 30 Ray Spot', cat: 'ray', w: '30W', lm: '3300', cct: '3000K', ip: 'IP20', tone: 'warm', featured: true },
-  { code: 'BLX-RS-20Z', name: 'Track Zoom 20', cat: 'ray', w: '20W', lm: '2100', cct: '3000K', ip: 'IP20', tone: 'warm', badge: 'Yeni' },
   { code: 'BLX-PN-6060', name: 'Panel 60×60 Backlit', cat: 'panel', w: '36W', lm: '4300', cct: '4000K', ip: 'IP40', tone: 'cool' },
   { code: 'BLX-ST-24', name: 'Flex 24V Şerit LED', cat: 'serit', w: '14.4W/m', lm: '1400', cct: '2700K', ip: 'IP20', tone: 'warm' },
   { code: 'BLX-DM-80', name: 'Bollard 80 Peyzaj', cat: 'dis', w: '9W', lm: '700', cct: '3000K', ip: 'IP65', tone: 'warm' },

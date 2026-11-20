@@ -6,3 +6,6 @@ node_modules/
 
 # Orijinal büyük görseller (repoya girmez, web sürümleri gorseller/ içinde)
 gorseller-orijinal/
+
+# Python sanal ortamı (rembg ve yapay zekâ modeli burada)
+.venv/
