@@ -1,182 +1,211 @@
-<!doctype html>
-<html lang="tr" class="no-js">
+<!DOCTYPE html>
+<html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hizmetler | Beyazlux Aydınlatma</title>
-  <meta name="description" content="Beyazlux Aydınlatma hizmetleri: aydınlatma ürünleri üretimi, Şişhane mağazasında satış, proje bazında satış ve e-posta ile katalog desteği.">
-  <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="Hizmetler | Beyazlux Aydınlatma">
-  <meta property="og:description" content="Beyazlux Aydınlatma hizmetleri: aydınlatma ürünleri üretimi, Şişhane mağazasında satış, proje bazında satış ve e-posta ile katalog desteği.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beyazlux Aydınlatma hizmetleri: aydınlatma ürünleri üretimi, Şişhane mağazasında satış, proje bazında satış, katalog ve ürün danışmanlığı.">
+  <title>Hizmetlerimiz | Beyazlux Aydınlatma</title>
   <link rel="icon" href="gorseller/logo/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="gorseller/logo/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/data.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
-</head><body>
-  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-  <div class="topbar">
-    <div class="container">
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+902120000000">+90 (212) 000 00 00</a></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:info@beyazlux.com.tr">info@beyazlux.com.tr</a></li>
-      </ul>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Merkez: Bayrampaşa · Mağaza: Şişhane</li>
-      </ul>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="Beyazlux Aydınlatma ana sayfa">
+  <!-- ÜST BÖLÜM: Logo ve menü (tüm sayfalarda aynı) -->
+  <header id="ust-bolum">
+    <div class="kapsayici ust-ic">
+      <a href="index.html" class="logo">
         <img src="gorseller/logo/logo-yatay.webp" alt="BeyazLux Lighting" width="702" height="142">
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menüyü aç">
-        <span></span><span></span><span></span>
+
+      <!-- Tablet ve telefonda menüyü açıp kapatan düğme -->
+      <button class="menu-dugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ana-menu">
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
-      <nav class="site-nav" id="site-nav" aria-label="Ana menü">
+
+      <nav id="ana-menu" aria-label="Ana menü">
         <ul>
-        <li><a href="index.html">Ana Sayfa</a></li>
-        <li><a href="hakkimizda.html">Hakkımızda</a></li>
-        <li><a href="urunler.html">Ürünler</a></li>
-        <li><a href="hizmetler.html" aria-current="page">Hizmetler</a></li>
-        <li><a href="projeler.html">Projeler</a></li>
-        <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="urunler.html">Ürünler</a></li>
+          <li><a href="hizmetler.html" aria-current="page">Hizmetler</a></li>
+          <li><a href="projeler.html">Projeler</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="iletisim.html?konu=katalog#teklif" class="menu-teklif">Katalog İsteyin</a></li>
         </ul>
-        <a href="iletisim.html?konu=katalog" class="btn btn-primary btn-sm">Katalog İste</a>
       </nav>
     </div>
   </header>
 
-  <main id="main">
+  <main>
 
-    <section class="page-hero">
-      <div class="container">
-        <ol class="breadcrumb" aria-label="Sayfa yolu" style="list-style:none;padding:0;margin-top:0">
-          <li><a href="index.html">Ana Sayfa</a></li>
-          <li aria-current="page">Hizmetler</li>
-        </ol>
-        <span class="eyebrow">Ne yapıyoruz?</span>
+    <!-- SAYFA BAŞLIĞI: fotoğraflı bant, yol bilgisi ve büyük başlık -->
+    <div class="sayfa-basligi" style="--arka: url('/gorseller/arka-plan/karsilama-1.webp'); --arka-kucuk: url('/gorseller/arka-plan/karsilama-1-800.webp')">
+      <div class="kapsayici">
+        <p class="yol"><a href="index.html">Ana Sayfa</a> / <span class="yol-son">Hizmetlerimiz</span></p>
         <h1>Hizmetlerimiz</h1>
-        <p>Üretimden satışa kadar her adımı kendimiz yürütüyoruz. Bireysel alımdan büyük projelere, ihtiyacınıza uygun ürünü birlikte seçelim.</p>
+        <p>Üretimden satışa kadar her adımı kendimiz yürütüyoruz.</p>
       </div>
-    </section>
-    <section class="section">
-      <div class="container">
-        <div class="service-grid">
-          <article class="service reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span><h3>Aydınlatma üretimi</h3>
-            <p>Ray spot, gömme spot ve diğer armatürlerimizi Bayrampaşa’daki merkezimizde üretiyoruz.</p>
-            <ul class="check-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".2" fill="currentColor" stroke="none"/><path d="m7.5 12.5 3 3 6-7"/></svg>Kendi üretimimiz</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".2" fill="currentColor" stroke="none"/><path d="m7.5 12.5 3 3 6-7"/></svg>Sevkiyat öncesi kontrol</li></ul>
-            <a class="more" href="urunler.html">Ürünleri incele <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-          <article class="service reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Mağaza satışı</h3>
-            <p>Şişhane’deki mağazamızda ürünleri yerinde görebilir, ışığını deneyebilir ve hemen satın alabilirsiniz.</p>
-            <ul class="check-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".2" fill="currentColor" stroke="none"/><path d="m7.5 12.5 3 3 6-7"/></svg>Ürünleri yerinde görün</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".2" fill="currentColor" stroke="none"/><path d="m7.5 12.5 3 3 6-7"/></svg>Aydınlatma çarşısının kalbinde</li></ul>
-            <a class="more" href="iletisim.html">Mağaza bilgileri <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-          <article class="service reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><circle cx="20" cy="8" r="1"/></svg></span><h3>Proje bazında satış</h3>
-            <p>Mimarlar, iç mimarlar, müteahhitler ve uygulamacılar için proje ihtiyacına göre ürün ve adet bazlı teklif hazırlıyoruz.</p>
-            <ul class="check-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".2" fill="currentColor" stroke="none"/><path d="m7.5 12.5 3 3 6-7"/></svg>Toplu alım teklifi</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".2" fill="currentColor" stroke="none"/><path d="m7.5 12.5 3 3 6-7"/></svg>Projeye uygun ürün seçimi</li></ul>
-            <a class="more" href="iletisim.html">Teklif isteyin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-          <article class="service reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><h3>Katalog &amp; ürün danışmanlığı</h3>
+    </div>
+
+    <!-- HİZMETLER: her hizmet fotoğraflı ayrı bir bölüm -->
+    <section class="bolum">
+      <div class="kapsayici">
+        <article class="hizmet-detay" id="uretim">
+          <div class="hizmet-detay-gorsel">
+            <img src="gorseller/urunler/kanatli-ray-spot-beyaz-bl1010p.webp" srcset="gorseller/urunler/kanatli-ray-spot-beyaz-bl1010p-800.webp 800w, gorseller/urunler/kanatli-ray-spot-beyaz-bl1010p.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" alt="Beyazlux BL.1010.P kanatlı ray spot, beyaz" loading="lazy">
+          </div>
+          <div>
+            <span class="hizmet-no">I</span>
+            <h2>Aydınlatma Üretimi</h2>
+            <p>Ray spot, gömme spot, sarkıt ve aplik gibi armatürlerimizi Bayrampaşa'daki merkezimizde üretiyor; farklı ışık ve kaplama rengi seçenekleriyle kişiselleştiriyoruz.</p>
+            <ul>
+              <li>Kendi üretimimiz</li>
+              <li>Farklı ışık ve kaplama rengi seçenekleri</li>
+              <li>Sevkiyat öncesi kontrol</li>
+            </ul>
+            <p class="hizmet-teklif"><a href="iletisim.html?hizmet=Aydınlatma%20Üretimi#teklif" class="ok-baglanti">Bu hizmet için bize ulaşın &rarr;</a></p>
+          </div>
+        </article>
+
+        <article class="hizmet-detay" id="magaza">
+          <div class="hizmet-detay-gorsel">
+            <img src="gorseller/arka-plan/ana-gorsel.webp" srcset="gorseller/arka-plan/ana-gorsel-800.webp 800w, gorseller/arka-plan/ana-gorsel.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" alt="Raya takılı beyaz ve siyah ray spotlar duvara ışık düşürüyor" loading="lazy">
+          </div>
+          <div>
+            <span class="hizmet-no">II</span>
+            <h2>Mağaza Satışı</h2>
+            <p>Şişhane'deki mağazamızda ürünleri yerinde görebilir, ışığını deneyebilir ve hemen satın alabilirsiniz.</p>
+            <ul>
+              <li>Ürünleri yerinde görün</li>
+              <li>Aydınlatma çarşısının kalbinde</li>
+              <li>Ürün seçiminde yerinde destek</li>
+            </ul>
+            <p class="hizmet-teklif"><a href="iletisim.html?hizmet=Mağaza%20Satışı#teklif" class="ok-baglanti">Bu hizmet için bize ulaşın &rarr;</a></p>
+          </div>
+        </article>
+
+        <article class="hizmet-detay" id="proje">
+          <div class="hizmet-detay-gorsel">
+            <img src="gorseller/urunler/yonlendirilebilir-gomme-spot-kare.webp" srcset="gorseller/urunler/yonlendirilebilir-gomme-spot-kare-800.webp 800w, gorseller/urunler/yonlendirilebilir-gomme-spot-kare.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" alt="Kare çerçeveli yönlendirilebilir gömme spot" loading="lazy">
+          </div>
+          <div>
+            <span class="hizmet-no">III</span>
+            <h2>Proje Bazında Satış</h2>
+            <p>Mimarlar, iç mimarlar, müteahhitler ve uygulamacılar için projeye göre ürün ve adet bazlı teklif hazırlıyoruz.</p>
+            <ul>
+              <li>Toplu alım teklifi</li>
+              <li>Projeye uygun ürün seçimi</li>
+              <li>Planlı teslimat</li>
+            </ul>
+            <p class="hizmet-teklif"><a href="iletisim.html?hizmet=Proje%20Bazında%20Satış#teklif" class="ok-baglanti">Bu hizmet için bize ulaşın &rarr;</a></p>
+          </div>
+        </article>
+
+        <article class="hizmet-detay" id="katalog">
+          <div class="hizmet-detay-gorsel">
+            <img src="gorseller/urunler/kanatli-ray-spot-siyah.webp" srcset="gorseller/urunler/kanatli-ray-spot-siyah-800.webp 800w, gorseller/urunler/kanatli-ray-spot-siyah.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" alt="Siyah kanatlı ray spot" loading="lazy">
+          </div>
+          <div>
+            <span class="hizmet-no">IV</span>
+            <h2>Katalog ve Ürün Danışmanlığı</h2>
             <p>Güncel kataloğumuzu e-postayla gönderiyor, mekânınıza uygun ürünü seçmenize yardımcı oluyoruz.</p>
-            <ul class="check-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".2" fill="currentColor" stroke="none"/><path d="m7.5 12.5 3 3 6-7"/></svg>E-postayla katalog</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".2" fill="currentColor" stroke="none"/><path d="m7.5 12.5 3 3 6-7"/></svg>Ürün seçiminde destek</li></ul>
-            <a class="more" href="mailto:info@beyazlux.com.tr?subject=Katalog%20Talebi">Katalog isteyin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-        </div>
+            <ul>
+              <li>E-postayla katalog</li>
+              <li>Ürün seçiminde destek</li>
+              <li>Mağazada ya da merkezde görüşme</li>
+            </ul>
+            <p class="hizmet-teklif"><a href="iletisim.html?hizmet=Katalog%20ve%20Ürün%20Danışmanlığı#teklif" class="ok-baglanti">Bu hizmet için bize ulaşın &rarr;</a></p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section section-soft" id="surec">
-      <div class="container">
-        <div class="section-head center">
-          <span class="eyebrow">Çalışma sürecimiz</span>
-          <h2>Fikirden ışığa 4 adım</h2>
+    <!-- ÇALIŞMA SÜRECİ -->
+    <section class="bolum bolum--koyu" id="surec">
+      <div class="kapsayici">
+        <div class="bolum-baslik">
+          <span class="ust-yazi">Nasıl çalışıyoruz?</span>
+          <h2>Dört adımda doğru ışık</h2>
         </div>
-        <ol class="steps" style="list-style:none;padding:0;margin:0">
-          <li class="step reveal"><h3>İhtiyacınızı iletin</h3><p>E-posta ile yazın ya da mağazamıza uğrayın; mekânınızı ve ihtiyacınızı konuşalım.</p></li>
-          <li class="step reveal"><h3>Katalog &amp; ürün seçimi</h3><p>Güncel kataloğumuzu gönderir, uygun ürünleri birlikte seçeriz.</p></li>
-          <li class="step reveal"><h3>Üretim &amp; teklif</h3><p>Adet ve teslim süresine göre net bir teklif hazırlarız.</p></li>
-          <li class="step reveal"><h3>Teslimat &amp; destek</h3><p>Ürünleri teslim eder, sonrasında da yanınızda oluruz.</p></li>
+        <ol class="surec">
+        <li>
+          <h3>İhtiyacınızı iletin</h3>
+          <p>E-postayla yazın ya da Şişhane mağazamıza uğrayın; mekânınızı ve ihtiyacınızı konuşalım.</p>
+        </li>
+        <li>
+          <h3>Katalog ve ürün seçimi</h3>
+          <p>Güncel kataloğumuzu gönderiyor, uygun ürünleri birlikte seçiyoruz.</p>
+        </li>
+        <li>
+          <h3>Üretim ve teklif</h3>
+          <p>Adet ve teslim süresine göre net bir teklif hazırlıyoruz.</p>
+        </li>
+        <li>
+          <h3>Teslimat ve destek</h3>
+          <p>Ürünleri teslim ediyor, sonrasında da yanınızda oluyoruz.</p>
+        </li>
         </ol>
       </div>
     </section>
 
-    <section class="section" style="padding-bottom:0">
-      <div class="container">
-        <div class="cta reveal">
-          <div>
-            <h2>Kataloğumuzu e-postayla isteyin</h2>
-            <p>Güncel ürün kataloğumuzu e-posta ile talep edebilir, Bayrampaşa merkezimizde ya da Şişhane mağazamızda görüşme ayarlayabilirsiniz.</p>
-          </div>
-          <div class="cta-actions">
-            <a href="mailto:info@beyazlux.com.tr?subject=Katalog%20Talebi" class="btn btn-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> Katalog İste</a>
-            <a href="iletisim.html" class="btn btn-light">Bize Ulaşın <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-        </div>
+    <!-- KATALOG ÇAĞRISI -->
+    <section class="cagri">
+      <div class="kapsayici">
+        <h2>Kataloğumuzu isteyin</h2>
+        <p>Güncel ürün kataloğumuzu e-postayla gönderelim; ürünleri yerinde görmek için Şişhane mağazamıza bekleriz.</p>
+        <a href="iletisim.html?konu=katalog#teklif" class="dugme dugme--acik">Katalog İsteyin</a>
       </div>
     </section>
+
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
+  <!-- ALT BÖLÜM (tüm sayfalarda aynı) -->
+  <footer>
+    <div class="kapsayici">
+      <div class="alt-izgara">
         <div>
-          <a href="index.html" class="logo" aria-label="Beyazlux Aydınlatma ana sayfa">
-            <img src="gorseller/logo/logo-yatay.webp" alt="BeyazLux Lighting" width="702" height="142">
-          </a>
-          <p>2012'den bu yana Bayrampaşa'daki merkezimizde aydınlatma ürünleri üretiyor, Şişhane mağazamızda ve proje bazında satışını yapıyoruz.</p>
-          <div class="socials">
-            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
-            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.65-1.61-2.65-1.62 0-1.86 1.26-1.86 2.56v4.93h-4z"/></svg></a>
-            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
-            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a>
-          </div>
+          <img src="gorseller/logo/logo-yatay.webp" alt="BeyazLux Lighting" width="702" height="142" loading="lazy">
+          <p>2012'den bu yana Bayrampaşa'da aydınlatma ürünleri üretiyor, Şişhane mağazamızda ve proje bazında satıyoruz.</p>
         </div>
         <div>
-          <h4>Kurumsal</h4>
-          <ul class="footer-links">
-            <li><a href="hakkimizda.html">Hakkımızda</a></li>
-            <li><a href="hizmetler.html">Hizmetler</a></li>
-            <li><a href="projeler.html">Projeler</a></li>
-            <li><a href="hizmetler.html#surec">Çalışma Sürecimiz</a></li>
-            <li><a href="mailto:info@beyazlux.com.tr?subject=Katalog%20Talebi">Katalog Talep Et</a></li>
-            <li><a href="iletisim.html">İletişim</a></li>
+          <h2>Sayfalar</h2>
+          <ul>
+          <li><a href="urunler.html">Ürünler</a></li>
+          <li><a href="hizmetler.html">Hizmetler</a></li>
+          <li><a href="projeler.html">Projeler</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
           </ul>
         </div>
         <div>
-          <h4>Ürünler</h4>
-          <ul class="footer-links">
-            <li><a href="urunler.html?kategori=sarkit">Sarkıt Armatürler</a></li>
-            <li><a href="urunler.html?kategori=spot">Gömme Spotlar</a></li>
-            <li><a href="urunler.html?kategori=lineer">Lineer Sistemler</a></li>
-            <li><a href="urunler.html?kategori=ray">Ray Spotlar</a></li>
-            <li><a href="urunler.html?kategori=dis">Dış Mekân</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>İletişim</h4>
-          <ul class="footer-contact">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Merkez:</b> Bayrampaşa / İstanbul</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg><span><b>Mağaza:</b> Şişhane, Beyoğlu / İstanbul</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+902120000000">+90 (212) 000 00 00</a></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:info@beyazlux.com.tr">info@beyazlux.com.tr</a></li>
+          <h2>İletişim</h2>
+          <ul>
+            <li data-firma-satiri hidden><a data-firma="telefon" href="iletisim.html">Telefon</a></li>
+            <li data-firma-satiri><a data-whatsapp href="iletisim.html">WhatsApp</a></li>
+            <li data-firma-satiri><a data-firma="eposta" href="iletisim.html">E-posta</a></li>
+            <li><a data-katalog href="iletisim.html?konu=katalog#teklif">Katalog talebi</a></li>
+            <li data-firma-satiri hidden><a data-firma="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li data-firma-satiri hidden><a data-firma="instagram" href="#" target="_blank" rel="noopener">Instagram</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Beyazlux Aydınlatma. Tüm hakları saklıdır.</span>
-        <ul>
-          <li><a href="#">KVKK Aydınlatma Metni</a></li>
-          <li><a href="#">Çerez Politikası</a></li>
-        </ul>
+      <div class="alt-satir">
+        <p>&copy; <span class="yil">2026</span> Beyazlux Aydınlatma</p>
+        <p><a href="kvkk.html">KVKK Aydınlatma Metni</a></p>
       </div>
     </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/905000000000" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18.1L0 24l6.1-1.6A12 12 0 1 0 12 0z"/></svg></a>
-  <button class="to-top" type="button" aria-label="Sayfa başına dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <!-- Her sayfada sağ altta duran WhatsApp düğmesi (js/script.js'de numara girilince görünür) -->
+  <a class="whatsapp-dugmesi" data-whatsapp href="iletisim.html" aria-label="WhatsApp ile yazın">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.7a8.1 8.1 0 1 1-4.1 15.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 0 1 12 3.9z"/>
+      <path d="M9 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.1.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3l-.4-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.5v-.5L9 7.3z"/>
+    </svg>
+  </a>
+
+  <script src="js/script.js"></script>
 </body>
 </html>

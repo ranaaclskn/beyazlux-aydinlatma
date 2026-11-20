@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beyazlux Aydınlatma proje ayrıntısı.">
+  <title>Proje | Beyazlux Aydınlatma</title>
+  <link rel="icon" href="gorseller/logo/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="gorseller/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ÜST BÖLÜM: Logo ve menü (tüm sayfalarda aynı) -->
+  <header id="ust-bolum">
+    <div class="kapsayici ust-ic">
+      <a href="index.html" class="logo">
+        <img src="gorseller/logo/logo-yatay.webp" alt="BeyazLux Lighting" width="702" height="142">
+      </a>
+
+      <!-- Tablet ve telefonda menüyü açıp kapatan düğme -->
+      <button class="menu-dugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ana-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="urunler.html">Ürünler</a></li>
+          <li><a href="hizmetler.html">Hizmetler</a></li>
+          <li><a href="projeler.html" aria-current="page">Projeler</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          <li><a href="iletisim.html?konu=katalog#teklif" class="menu-teklif">Katalog İsteyin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SAYFA BAŞLIĞI: fotoğraflı bant, yol bilgisi ve büyük başlık -->
+    <div class="sayfa-basligi" style="--arka: url('/gorseller/arka-plan/karsilama-2.webp'); --arka-kucuk: url('/gorseller/arka-plan/karsilama-2-800.webp')">
+      <div class="kapsayici">
+        <p class="yol"><a href="index.html">Ana Sayfa</a> / <a href="projeler.html">Projeler</a> / <span class="yol-son">Proje</span></p>
+        <h1>Proje</h1>
+        <p></p>
+      </div>
+    </div>
+
+    <!-- PROJE DETAYI: hangi proje olduğu adresteki ?id= kısmından okunur -->
+    <section class="bolum">
+      <div class="kapsayici proje-detay" id="proje-detay"></div>
+    </section>
+
+  </main>
+
+  <!-- ALT BÖLÜM (tüm sayfalarda aynı) -->
+  <footer>
+    <div class="kapsayici">
+      <div class="alt-izgara">
+        <div>
+          <img src="gorseller/logo/logo-yatay.webp" alt="BeyazLux Lighting" width="702" height="142" loading="lazy">
+          <p>2012'den bu yana Bayrampaşa'da aydınlatma ürünleri üretiyor, Şişhane mağazamızda ve proje bazında satıyoruz.</p>
+        </div>
+        <div>
+          <h2>Sayfalar</h2>
+          <ul>
+          <li><a href="urunler.html">Ürünler</a></li>
+          <li><a href="hizmetler.html">Hizmetler</a></li>
+          <li><a href="projeler.html">Projeler</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>İletişim</h2>
+          <ul>
+            <li data-firma-satiri hidden><a data-firma="telefon" href="iletisim.html">Telefon</a></li>
+            <li data-firma-satiri><a data-whatsapp href="iletisim.html">WhatsApp</a></li>
+            <li data-firma-satiri><a data-firma="eposta" href="iletisim.html">E-posta</a></li>
+            <li><a data-katalog href="iletisim.html?konu=katalog#teklif">Katalog talebi</a></li>
+            <li data-firma-satiri hidden><a data-firma="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li data-firma-satiri hidden><a data-firma="instagram" href="#" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="alt-satir">
+        <p>&copy; <span class="yil">2026</span> Beyazlux Aydınlatma</p>
+        <p><a href="kvkk.html">KVKK Aydınlatma Metni</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Her sayfada sağ altta duran WhatsApp düğmesi (js/script.js'de numara girilince görünür) -->
+  <a class="whatsapp-dugmesi" data-whatsapp href="iletisim.html" aria-label="WhatsApp ile yazın">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.7a8.1 8.1 0 1 1-4.1 15.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 0 1 12 3.9z"/>
+      <path d="M9 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.1.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3l-.4-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.5v-.5L9 7.3z"/>
+    </svg>
+  </a>
+
+  <script src="js/script.js"></script>
+  <script src="js/proje-detay.js"></script>
+</body>
+</html>

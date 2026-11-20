@@ -1,0 +1,127 @@
+[
+  {
+    "id": "kurumsal-ofis",
+    "ad": "Kurumsal Genel Merkez Ofisi",
+    "tur": "ofis",
+    "konum": "Maslak, İstanbul",
+    "sehir": "İstanbul",
+    "yil": 2025,
+    "alan": "6.200 m²",
+    "armatur": "1.850",
+    "tasarruf": "%42",
+    "kisaAciklama": "Açık ofis ve toplantı katlarında kamaşmayı azaltan aydınlatma.",
+    "aciklama": [
+      "Açık ofis, toplantı ve yönetim katlarında çalışma konforunu artıran, kamaşması düşük armatürler kullanıldı.",
+      "Gün ışığına göre ayarlanan kontrol sistemiyle enerji tüketimi azaltıldı."
+    ],
+    "urunler": [
+      "gomme-spot-yuvarlak",
+      "gomme-spot-kare"
+    ],
+    "onecikan": true,
+    "ornek": true
+  },
+  {
+    "id": "butik-magaza",
+    "ad": "Butik Mağaza Zinciri",
+    "tur": "magaza",
+    "konum": "Nişantaşı, İstanbul",
+    "sehir": "İstanbul",
+    "yil": 2025,
+    "alan": "850 m²",
+    "armatur": "420",
+    "tasarruf": "%35",
+    "kisaAciklama": "Ürünleri öne çıkaran ray spotlar ve vitrin vurgusu.",
+    "aciklama": [
+      "Ürünlerin rengini doğru gösteren ray spotlarla raflar ve vitrinler vurgulandı.",
+      "Altı şubede aynı aydınlatma düzeni uygulandı."
+    ],
+    "urunler": [
+      "kanatli-ray-spot-beyaz",
+      "kanatli-ray-spot-siyah"
+    ],
+    "onecikan": true,
+    "ornek": true
+  },
+  {
+    "id": "sahil-otel",
+    "ad": "Sahil Otel Lobi ve Restoran",
+    "tur": "otel",
+    "konum": "Bodrum, Muğla",
+    "sehir": "Muğla",
+    "yil": 2024,
+    "alan": "2.400 m²",
+    "armatur": "760",
+    "tasarruf": "%38",
+    "kisaAciklama": "Lobi ve restoranda sıcak, davetkâr bir atmosfer.",
+    "aciklama": [
+      "Lobi, restoran ve teras alanlarında sıcak renk sıcaklığında, yönlendirilebilir armatürler kullanıldı."
+    ],
+    "urunler": [
+      "gimbal-gomme-spot",
+      "gomme-spot-yuvarlak"
+    ],
+    "onecikan": true,
+    "ornek": true
+  },
+  {
+    "id": "villa",
+    "ad": "Bahçeli Villa Aydınlatması",
+    "tur": "konut",
+    "konum": "Urla, İzmir",
+    "sehir": "İzmir",
+    "yil": 2024,
+    "alan": "540 m²",
+    "armatur": "210",
+    "tasarruf": "%30",
+    "kisaAciklama": "Sıcak beyaz ışıkla konforlu bir yaşam alanı.",
+    "aciklama": [
+      "Salon, mutfak ve yatak odalarında sıcak beyaz gömme spotlar kullanıldı."
+    ],
+    "urunler": [
+      "gomme-spot-kare",
+      "gomme-spot-yuvarlak"
+    ],
+    "onecikan": false,
+    "ornek": true
+  },
+  {
+    "id": "lojistik-depo",
+    "ad": "Lojistik Dağıtım Deposu",
+    "tur": "endustriyel",
+    "konum": "Gebze, Kocaeli",
+    "sehir": "Kocaeli",
+    "yil": 2023,
+    "alan": "18.000 m²",
+    "armatur": "640",
+    "tasarruf": "%58",
+    "kisaAciklama": "Yüksek tavanlı depoda verimli genel aydınlatma.",
+    "aciklama": [
+      "Eski armatürler yüksek verimli LED armatürlerle değiştirildi; raf aralarında hareket sensörlü kontrol kuruldu."
+    ],
+    "urunler": [],
+    "onecikan": false,
+    "ornek": true
+  },
+  {
+    "id": "showroom",
+    "ad": "Mobilya Showroom",
+    "tur": "magaza",
+    "konum": "Nilüfer, Bursa",
+    "sehir": "Bursa",
+    "yil": 2024,
+    "alan": "1.600 m²",
+    "armatur": "520",
+    "tasarruf": "%33",
+    "kisaAciklama": "Teşhir alanlarına göre ayarlanabilen ray spotlar.",
+    "aciklama": [
+      "Teşhir alanı değiştikçe yeniden yönlendirilebilen ray spotlar tercih edildi."
+    ],
+    "urunler": [
+      "oval-ray-spot-beyaz",
+      "oval-ray-spot-siyah"
+    ],
+    "onecikan": false,
+    "ornek": true
+  }
+]

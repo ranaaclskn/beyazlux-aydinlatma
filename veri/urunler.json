@@ -1,0 +1,335 @@
+[
+  {
+    "id": "kanatli-ray-spot-beyaz",
+    "ad": "Kanatlı Ray Spot – Beyaz",
+    "kategori": "Ray Spotlar",
+    "kod": "BL.1010.P",
+    "foto": "gorseller/urunler/kanatli-ray-spot-beyaz-bl1010p.webp",
+    "aciklama": "Kanatlı soğutuculu gövde, ray adaptörü ve yönlendirilebilir başlık; farklı ışık ve kaplama rengi seçenekleriyle kişiselleştirilebilir.",
+    "ozellikler": {
+      "guc": "",
+      "aki": "",
+      "renk": "",
+      "ip": ""
+    },
+    "onecikan": true
+  },
+  {
+    "id": "kanatli-ray-spot-siyah",
+    "ad": "Kanatlı Ray Spot – Siyah",
+    "kategori": "Ray Spotlar",
+    "kod": "",
+    "foto": "gorseller/urunler/kanatli-ray-spot-siyah.webp",
+    "aciklama": "Kanatlı soğutuculu gövdenin siyah seçeneği; koyu tavan ve raylarla uyumlu.",
+    "ozellikler": {
+      "guc": "",
+      "aki": "",
+      "renk": "",
+      "ip": ""
+    },
+    "onecikan": true
+  },
+  {
+    "id": "oval-ray-spot-beyaz",
+    "ad": "Oval Gövdeli Ray Spot – Beyaz",
+    "kategori": "Ray Spotlar",
+    "kod": "",
+    "foto": "gorseller/urunler/kanatli-ray-spot-oval-beyaz.webp",
+    "aciklama": "Yuvarlatılmış sürücü kutusu ve kanatlı başlık; yönlendirilebilir.",
+    "ozellikler": {
+      "guc": "",
+      "aki": "",
+      "renk": "",
+      "ip": ""
+    },
+    "onecikan": false
+  },
+  {
+    "id": "oval-ray-spot-siyah",
+    "ad": "Oval Gövdeli Ray Spot – Siyah",
+    "kategori": "Ray Spotlar",
+    "kod": "",
+    "foto": "gorseller/urunler/kanatli-ray-spot-oval-siyah.webp",
+    "aciklama": "Yuvarlatılmış sürücü kutulu modelin siyah seçeneği.",
+    "ozellikler": {
+      "guc": "",
+      "aki": "",
+      "renk": "",
+      "ip": ""
+    },
+    "onecikan": false
+  },
+  {
+    "id": "kanatli-ray-spot-koyu",
+    "ad": "Kanatlı Ray Spot – Koyu Renk",
+    "kategori": "Ray Spotlar",
+    "kod": "",
+    "foto": "gorseller/urunler/kanatli-ray-spot-koyu.webp",
+    "aciklama": "Geniş kanatlı soğutuculu, koyu renkli ray spot.",
+    "ozellikler": {
+      "guc": "",
+      "aki": "",
+      "renk": "",
+      "ip": ""
+    },
+    "onecikan": false
+  },
+  {
+    "id": "silindir-ray-spot",
+    "ad": "Silindir Ray Spot",
+    "kategori": "Ray Spotlar",
+    "kod": "",
+    "foto": "gorseller/urunler/silindir-ray-spot.webp",
+    "aciklama": "Sade silindir gövdeli, yönlendirilebilir ray spot.",
+    "ozellikler": {
+      "guc": "",
+      "aki": "",
+      "renk": "",
+      "ip": ""
+    },
+    "onecikan": false
+  },
+  {
+    "id": "uzun-silindir-ray-spot",
+    "ad": "Uzun Silindir Ray Spot",
+    "kategori": "Ray Spotlar",
+    "kod": "",
+    "foto": "gorseller/urunler/uzun-silindir-ray-spot.webp",
+    "aciklama": "Uzun silindir gövde; ışığı daha odaklı veren ray spot.",
+    "ozellikler": {
+      "guc": "",
+      "aki": "",
+      "renk": "",
+      "ip": ""
+    },
+    "onecikan": false
+  },
+  {
+    "id": "bl-1060-p",
+    "ad": "LED Ray Spot BL.1060.P",
+    "kategori": "Ray Spotlar",
+    "kod": "BL.1060.P",
+    "foto": "",
+    "aciklama": "Mağaza ve showroomlar için kanatlı soğutuculu LED ray spot; beş farklı ışık rengiyle.",
+    "ozellikler": {
+      "guc": "20–40 W",
+      "renk": "2700K, 3000K, 4000K, 5000K, 6500K",
+      "led": "Samsung",
+      "surucu": "Lifud",
+      "hareket": "350° yatay dönüş, 90° dikey eğim",
+      "ray": "Monofaze ve trifaze",
+      "olcu": "Ø100 mm",
+      "garanti": "3 yıl"
+    },
+    "onecikan": false
+  },
+  {
+    "id": "gomme-spot-yuvarlak",
+    "ad": "Yönlendirilebilir Gömme Spot – Yuvarlak",
+    "kategori": "Gömme Spotlar",
+    "kod": "",
+    "foto": "gorseller/urunler/yonlendirilebilir-gomme-spot-yuvarlak.webp",
+    "aciklama": "Yuvarlak çerçeveli, ışık yönü ayarlanabilen gömme spot.",
+    "ozellikler": {
+      "guc": "",
+      "aki": "",
+      "renk": "",
+      "ip": ""
+    },
+    "onecikan": true
+  },
+  {
+    "id": "gomme-spot-kare",
+    "ad": "Yönlendirilebilir Gömme Spot – Kare",
+    "kategori": "Gömme Spotlar",
+    "kod": "",
+    "foto": "gorseller/urunler/yonlendirilebilir-gomme-spot-kare.webp",
+    "aciklama": "Kare çerçeveli, ışık yönü ayarlanabilen gömme spot.",
+    "ozellikler": {
+      "guc": "",
+      "aki": "",
+      "renk": "",
+      "ip": ""
+    },
+    "onecikan": true
+  },
+  {
+    "id": "gimbal-gomme-spot",
+    "ad": "Eğilebilir Gömme Spot (Gimbal)",
+    "kategori": "Gömme Spotlar",
+    "kod": "",
+    "foto": "gorseller/urunler/egilebilir-gomme-spot.webp",
+    "aciklama": "Gövdesi eğilebilen, geniş açıyla yönlendirilebilir gömme spot.",
+    "ozellikler": {
+      "guc": "",
+      "aki": "",
+      "renk": "",
+      "ip": ""
+    },
+    "onecikan": false
+  },
+  {
+    "id": "bl-2263-sarkit",
+    "ad": "GU10 Soketli Sarkıt BL.2263",
+    "kategori": "Sarkıt Armatürler",
+    "kod": "BL.2263",
+    "foto": "",
+    "aciklama": "Sıva üstü, rozanslı metal askılı alüminyum kasa sarkıt; ev, ofis, mağaza ve otel için.",
+    "ozellikler": {
+      "duy": "GU10",
+      "govde": "Alüminyum",
+      "secenekler": "Siyah, beyaz, silver, saten nikel, rose, açık gold, koyu gold; ışık hüzmeli modeller. Askı 50 cm (100–200 cm isteğe bağlı)"
+    },
+    "onecikan": false
+  },
+  {
+    "id": "tup-led-sarkit",
+    "ad": "Tüp LED Sarkıt",
+    "kategori": "Sarkıt Armatürler",
+    "kod": "",
+    "foto": "",
+    "aciklama": "Silindir gövdeli LED sarkıt; yatay ya da dikey asılabilir. Yüksek ışık verimi.",
+    "ozellikler": {
+      "govde": "Alüminyum",
+      "secenekler": "Yatay ve dikey sarkıt",
+      "olcu": "Ø80 mm"
+    },
+    "onecikan": false
+  },
+  {
+    "id": "bl-12603",
+    "ad": "LED Bahçe-Duvar Aplik BL-12603 – Tek Yönlü",
+    "kategori": "Bahçe ve Duvar Aplikleri",
+    "kod": "BL-12603",
+    "foto": "",
+    "aciklama": "Tek yönlü ışık veren, alüminyum enjeksiyon döküm gövdeli bahçe ve duvar apliği (220–240 V).",
+    "ozellikler": {
+      "guc": "7 W",
+      "aki": "600 lm",
+      "renk": "3000K",
+      "ip": "IP65",
+      "led": "Osram",
+      "olcu": "170×200 mm"
+    },
+    "onecikan": false
+  },
+  {
+    "id": "bl-12604",
+    "ad": "LED Bahçe-Duvar Aplik BL-12604 – Çift Yönlü",
+    "kategori": "Bahçe ve Duvar Aplikleri",
+    "kod": "BL-12604",
+    "foto": "",
+    "aciklama": "Çift yönlü ışık veren, alüminyum enjeksiyon döküm gövdeli bahçe ve duvar apliği (220–240 V).",
+    "ozellikler": {
+      "guc": "12 W",
+      "aki": "1200 lm",
+      "renk": "3000K",
+      "ip": "IP65",
+      "led": "Osram",
+      "olcu": "170×250 mm"
+    },
+    "onecikan": false
+  },
+  {
+    "id": "bl-13505",
+    "ad": "LED Bahçe-Duvar Aplik BL-13505 – Tek Yönlü",
+    "kategori": "Bahçe ve Duvar Aplikleri",
+    "kod": "BL-13505",
+    "foto": "",
+    "aciklama": "Tek yönlü ışık veren, alüminyum enjeksiyon döküm gövdeli bahçe ve duvar apliği (220–240 V).",
+    "ozellikler": {
+      "guc": "3,5 W",
+      "aki": "320 lm",
+      "renk": "3000K",
+      "ip": "IP54",
+      "led": "Osram",
+      "olcu": "106×157 mm"
+    },
+    "onecikan": false
+  },
+  {
+    "id": "bl-13506",
+    "ad": "LED Bahçe-Duvar Aplik BL-13506 – Çift Yönlü",
+    "kategori": "Bahçe ve Duvar Aplikleri",
+    "kod": "BL-13506",
+    "foto": "",
+    "aciklama": "Çift yönlü ışık veren, alüminyum enjeksiyon döküm gövdeli bahçe ve duvar apliği (220–240 V).",
+    "ozellikler": {
+      "guc": "7 W",
+      "aki": "640 lm",
+      "renk": "3000K",
+      "ip": "IP54",
+      "led": "Osram",
+      "olcu": "106×238 mm"
+    },
+    "onecikan": false
+  },
+  {
+    "id": "bl-13405",
+    "ad": "LED Bahçe-Duvar Aplik BL-13405 – Tek Yönlü",
+    "kategori": "Bahçe ve Duvar Aplikleri",
+    "kod": "BL-13405",
+    "foto": "",
+    "aciklama": "Tek yönlü ışık veren, alüminyum enjeksiyon döküm gövdeli bahçe ve duvar apliği (220–240 V).",
+    "ozellikler": {
+      "guc": "3,5 W",
+      "aki": "320 lm",
+      "renk": "3000K",
+      "ip": "IP54",
+      "led": "Osram",
+      "olcu": "65×92×170 mm"
+    },
+    "onecikan": false
+  },
+  {
+    "id": "bl-13406",
+    "ad": "LED Bahçe-Duvar Aplik BL-13406 – Çift Yönlü",
+    "kategori": "Bahçe ve Duvar Aplikleri",
+    "kod": "BL-13406",
+    "foto": "",
+    "aciklama": "Çift yönlü ışık veren, alüminyum enjeksiyon döküm gövdeli bahçe ve duvar apliği (220–240 V).",
+    "ozellikler": {
+      "guc": "7 W",
+      "aki": "640 lm",
+      "renk": "3000K",
+      "ip": "IP54",
+      "led": "Osram",
+      "olcu": "65×92×200 mm"
+    },
+    "onecikan": false
+  },
+  {
+    "id": "bl-13101",
+    "ad": "LED Bahçe-Duvar Aplik BL-13101 – Tek Yönlü",
+    "kategori": "Bahçe ve Duvar Aplikleri",
+    "kod": "BL-13101",
+    "foto": "",
+    "aciklama": "Tek yönlü ışık veren, alüminyum enjeksiyon döküm gövdeli bahçe ve duvar apliği (220–240 V).",
+    "ozellikler": {
+      "guc": "3,5 W",
+      "aki": "260 lm",
+      "renk": "3000K",
+      "ip": "IP54",
+      "led": "Osram",
+      "olcu": "150×58×60 mm"
+    },
+    "onecikan": false
+  },
+  {
+    "id": "bl-13102",
+    "ad": "LED Bahçe-Duvar Aplik BL-13102 – Çift Yönlü",
+    "kategori": "Bahçe ve Duvar Aplikleri",
+    "kod": "BL-13102",
+    "foto": "",
+    "aciklama": "Çift yönlü ışık veren, alüminyum enjeksiyon döküm gövdeli bahçe ve duvar apliği (220–240 V).",
+    "ozellikler": {
+      "guc": "7 W",
+      "aki": "540 lm",
+      "renk": "3000K",
+      "ip": "IP54",
+      "led": "Osram",
+      "olcu": "230×63×80 mm"
+    },
+    "onecikan": false
+  }
+]

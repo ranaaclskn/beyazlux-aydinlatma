@@ -31,8 +31,13 @@ silme, beyaz ürün koyu gri / koyu ürün açık gri zemin).
 Kullanılmayanlar: aynı ürünlerin başka açıları (whatsapp-1 / 21.59.26.jpeg, whatsapp-2 / 21.52.37 (2) ve
 21.52.37 (3)) ve logolu hazır stüdyo görseli BL.1010.P (whatsapp-2 / 21.52.39.jpeg).
 
-## Ana sayfa görseli
+## Karşılama ve tanıtım görselleri
 
-| Dosya | Kaynak |
-|---|---|
-| arka-plan/ana-gorsel.webp (+ -800) | `.venv/bin/python araclar/ana-gorsel.py` ile üretildi: whatsapp-2 / 21.52.37 (1), 21.52.37 ve 21.52.37 (3) fotoğraflarındaki spotlar yapay zekâ ile kesilip raya yerleştirildi; duvar ve ışık huzmeleri programla çizildi |
+`.venv/bin/python araclar/ana-gorsel.py` ile üretildi: spotlar firmanın ürün fotoğraflarından yapay zekâ ile
+kesilip raya yerleştirildi; duvar ve ışık huzmeleri programla çizildi.
+
+| Dosya | Kullanılan spotlar (whatsapp-2 / …) | Nerede |
+|---|---|---|
+| arka-plan/karsilama-1.webp (+ -800) | 21.52.37 (1), 21.52.37, 21.52.36 (1), 21.52.37 (3) | Ana sayfa slayt 1, sayfa başlıkları |
+| arka-plan/karsilama-2.webp (+ -800) | 21.52.36, 21.52.37 (3), 21.52.37 | Ana sayfa slayt 2, sayfa başlıkları, katalog çağrısı |
+| arka-plan/ana-gorsel.webp (+ -800) | 21.52.37 (1), 21.52.37, 21.52.37 (3) | Ana sayfa tanıtım, Hizmetler II |
