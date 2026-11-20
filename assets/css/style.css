@@ -273,6 +273,33 @@ ul { margin: 0; padding: 0; list-style: none; }
 .feature .ic svg { width: 26px; height: 26px; }
 .feature p { color: var(--muted); font-size: .95rem; margin: 0; }
 
+/* ---------- Ana sayfadan sayfalara bağlantı kartları ---------- */
+.link-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.link-card { display: flex; flex-direction: column; color: inherit; }
+.link-card p { flex: 1; }
+.more { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-weight: 700; font-size: .92rem; color: var(--accent-ink); }
+.more svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.link-card:hover .more svg, .more:hover svg { transform: translateX(4px); }
+
+/* ---------- Hizmet kartları ---------- */
+.service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.service {
+  display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(24px, 3vw, 36px); transition: box-shadow .3s, transform .3s var(--ease);
+}
+.service:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.service .ic {
+  width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 20px;
+  background: var(--accent-soft); color: var(--accent-ink);
+}
+.service .ic svg { width: 28px; height: 28px; }
+.service:nth-child(4n+1) .ic { background: #fdecec; color: #b8121c; }
+.service:nth-child(4n+3) .ic { background: #e8f1fa; color: #0a5a97; }
+.service h3 { font-size: 1.3rem; }
+.service p { color: var(--muted); margin-bottom: .6em; }
+.service .check-list { margin: 10px 0 0; grid-template-columns: 1fr; gap: 8px; }
+.service .more { margin-top: auto; padding-top: 18px; }
+
 /* ---------- Ürün kartları ---------- */
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 20px; }
 .product-card {
@@ -623,6 +650,8 @@ ul { margin: 0; padding: 0; list-style: none; }
    Responsive
    ========================================================= */
 @media (max-width: 1100px) {
+  .site-nav { gap: 16px; }
+  .site-nav ul a { padding: .55rem .6rem; font-size: .92rem; }
   .cat-grid { grid-template-columns: repeat(4, 1fr); }
   .feature-grid, .steps { grid-template-columns: repeat(2, 1fr); }
   .step::after { display: none; }
@@ -664,7 +693,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .float-card.fc-1 { bottom: 16px; }
   .float-card.fc-2 { display: none; }  /* telefonda görseli kapatmasın */
   .cat-card { padding: 18px; }
-  .feature-grid, .steps { grid-template-columns: 1fr; }
+  .feature-grid, .steps, .link-cards, .service-grid { grid-template-columns: 1fr; }
   .check-list { grid-template-columns: 1fr; }
   .about-badge { right: 12px; bottom: -20px; padding: 16px 18px; }
   .about-badge strong { font-size: 2rem; }

@@ -8,8 +8,10 @@ Saf HTML, CSS ve JavaScript; derleme adımı yok.
 
 | Dosya | İçerik |
 |---|---|
-| `index.html` | Ana sayfa: hero, kategoriler, hakkımızda, öne çıkan ürünler/projeler, süreç, yorumlar |
+| `index.html` | Ana sayfa: ana görsel, kategoriler, sayfalara kısa bağlantılar, öne çıkan ürünler/projeler |
+| `hakkimizda.html` | Hakkımızda: firma, neden Beyazlux, merkez ve mağaza |
 | `urunler.html` | Ürün kataloğu — kategori filtresi ve arama |
+| `hizmetler.html` | Hizmetler: üretim, mağaza satışı, proje bazında satış, katalog; çalışma süreci |
 | `projeler.html` | Yapılan projeler — tür filtresi ve detay penceresi |
 | `iletisim.html` | İletişim bilgileri, teklif formu, harita alanı |
 
