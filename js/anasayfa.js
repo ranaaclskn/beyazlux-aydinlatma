@@ -1,5 +1,5 @@
 // =========================================
-// ANA SAYFA: karşılama slaytı, öne çıkan ürünler ve projeler, ürün şeridi
+// ANA SAYFA: karşılama slaytı, öne çıkan ürünler, ürün şeridi
 // =========================================
 
 const urunVerisi = veriGetir("urunler");
@@ -8,14 +8,6 @@ const urunVerisi = veriGetir("urunler");
 urunVerisi.then((urunler) => {
   document.getElementById("onecikan-urunler").innerHTML =
     urunler.filter((u) => u.onecikan).slice(0, 4).map((u) => urunKartiOlustur(u)).join("");
-});
-
-// Öne çıkan projeler: veri/projeler.json içinde "onecikan": true olanlar
-veriGetir("projeler").then((projeler) => {
-  const onecikanlar = projeler.filter((p) => p.onecikan).slice(0, 3);
-  if (!onecikanlar.length) return;
-  document.getElementById("onecikan-projeler").innerHTML = onecikanlar.map(projeKartiOlustur).join("");
-  document.getElementById("projeler-bolumu").hidden = false;
 });
 
 // Karşılama alanındaki arka plan slaytı: 6 saniyede bir sıradaki fotoğrafa geçer.

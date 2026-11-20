@@ -2941,3 +2941,69 @@ footer a:hover { color: var(--koyu); }
 /* Fotoğrafı henüz olmayan üründe kategori simgesi: zeminde hafif ışık parıltısı */
 .urun-gorsel:has(> svg) { background: radial-gradient(circle at 50% 55%, var(--isik), #ece9e2 75%); color: #b8760a; }
 .urun-gorsel > svg { width: 84px; height: 84px; }
+
+/* ---------- Işık renkleri (ana sayfa): her kutuda o renk sıcaklığında duvara düşen ışık ---------- */
+.isik-renkleri {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.isik-renkleri li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9rem;
+}
+.isik-ornek {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: var(--kose);
+  /* Greige duvar; üstteki armatürden aşağı yayılan ışık konisi ve duvarda parlak havuz */
+  background:
+    radial-gradient(ellipse 42% 30% at 50% 58%, rgba(var(--isik-rengi), 0.95), rgba(var(--isik-rengi), 0) 75%),
+    radial-gradient(ellipse 30% 75% at 50% 0%, rgba(var(--isik-rengi), 0.85), rgba(var(--isik-rengi), 0) 72%),
+    linear-gradient(180deg, #b9b1a6 0%, #a49c91 100%);
+  box-shadow: inset 0 0 0 1px rgba(28, 31, 36, 0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+/* Tavandaki küçük armatür */
+.isik-ornek::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 22%;
+  height: 7%;
+  transform: translateX(-50%);
+  border-radius: 6px 6px 40% 40%;
+  background: #2a2d33;
+  box-shadow: 0 6px 18px 6px rgba(var(--isik-rengi), 0.9);
+}
+.isik-renkleri li:hover .isik-ornek {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(var(--isik-rengi), 0.55);
+}
+.isik-renkleri strong {
+  font-size: 1.15rem;
+  color: var(--koyu);
+}
+.isik-adi { font-weight: 600; color: var(--yazi); }
+.isik-yer { color: var(--yazi-soluk); font-size: 0.85rem; }
+
+@media (max-width: 960px) {
+  .isik-renkleri { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .isik-renkleri { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+
+/* Ürün kartı: teknik bilgiler ve "Teklif isteyin" her kartta en altta hizalı */
+.urun-icerik { display: flex; flex-direction: column; flex: 1; }
+.urun-teklif { margin-top: auto; }
+.urun-ozellik + .urun-teklif, .urun-projeler + .urun-teklif { margin-top: 16px; }

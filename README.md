@@ -11,7 +11,7 @@ Saf HTML, CSS ve JavaScript; derleme adımı yok.
 
 | Dosya | İçerik |
 |---|---|
-| `index.html` | Karşılama slaytı, tanıtım, kullanım alanları, hizmetler (I–IV), öne çıkan ürünler, ürün şeridi, çalışma süreci, öne çıkan projeler, konumlar |
+| `index.html` | Karşılama slaytı, tanıtım, kullanım alanları, hizmetler (I–IV), öne çıkan ürünler, ürün şeridi, ışık renkleri (2700K–6500K), çalışma süreci, konumlar |
 | `urunler.html` | Ürün kataloğu — kategori süzgeci ve arama (`veri/urunler.json`) |
 | `hizmetler.html` | Hizmetler: üretim, mağaza satışı, proje bazında satış, katalog ve danışmanlık |
 | `projeler.html` | Projeler — mekân türü ve şehir süzgeci (`veri/projeler.json`) |
