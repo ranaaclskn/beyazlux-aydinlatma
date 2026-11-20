@@ -19,14 +19,20 @@ silme, beyaz ürün koyu gri / koyu ürün açık gri zemin).
 |---|---|
 | urunler/kanatli-ray-spot-beyaz-bl1010p.webp | whatsapp-2 / 21.52.37 (1).jpeg |
 | urunler/kanatli-ray-spot-oval-beyaz.webp | whatsapp-2 / 21.52.36 (1).jpeg |
-| urunler/kanatli-ray-spot-siyah.webp | whatsapp-2 / 21.52.38 (2).jpeg |
+| urunler/kanatli-ray-spot-siyah.webp | whatsapp-2 / 21.52.37.jpeg |
 | urunler/kanatli-ray-spot-oval-siyah.webp | whatsapp-2 / 21.52.36.jpeg |
 | urunler/kanatli-ray-spot-koyu.webp | whatsapp-1 / 21.59.26 (3).jpeg |
 | urunler/silindir-ray-spot.webp | whatsapp-1 / 21.59.26 (1).jpeg |
 | urunler/uzun-silindir-ray-spot.webp | whatsapp-1 / 21.59.26 (2).jpeg |
 | urunler/yonlendirilebilir-gomme-spot-yuvarlak.webp | whatsapp-2 / 21.52.38 (1).jpeg |
-| urunler/yonlendirilebilir-gomme-spot-kare.webp | whatsapp-2 / 21.52.38.jpeg |
-| urunler/egilebilir-gomme-spot.webp | whatsapp-2 / 21.52.39.jpeg |
+| urunler/yonlendirilebilir-gomme-spot-kare.webp | whatsapp-2 / 21.52.38 (2).jpeg |
+| urunler/egilebilir-gomme-spot.webp | whatsapp-2 / 21.52.38.jpeg |
 
-Kullanılmayanlar: aynı ürünlerin başka açıları (21.52.37, 21.52.37 (2), 21.52.37 (3), 21.59.26) ve
-logolu hazır stüdyo görseli BL.1010.P (21.52.38 (3)).
+Kullanılmayanlar: aynı ürünlerin başka açıları (whatsapp-1 / 21.59.26.jpeg, whatsapp-2 / 21.52.37 (2) ve
+21.52.37 (3)) ve logolu hazır stüdyo görseli BL.1010.P (whatsapp-2 / 21.52.39.jpeg).
+
+## Ana sayfa görseli
+
+| Dosya | Kaynak |
+|---|---|
+| arka-plan/ana-gorsel.webp (+ -800) | `.venv/bin/python araclar/ana-gorsel.py` ile üretildi: whatsapp-2 / 21.52.37 (1), 21.52.37 ve 21.52.37 (3) fotoğraflarındaki spotlar yapay zekâ ile kesilip raya yerleştirildi; duvar ve ışık huzmeleri programla çizildi |

@@ -28,6 +28,7 @@ gorseller-orijinal/    # Orijinal büyük dosyalar — git'e girmez (.gitignore)
 araclar/
   gorsel-kucult.py     # Fotoğrafı WebP'ye çevirir ve küçültür (+ -800 kopyası)
   urun-fotografi.py    # Ürün fotoğrafını güzelleştirir, gri stüdyo zeminine koyar (+ -800 kopyası)
+  ana-gorsel.py        # Ana sayfa görseli: gerçek spotlar raya dizilir, duvara ışık huzmesi çizilir
 ```
 
 ## Ürün fotoğrafları (stüdyo görünümü)
