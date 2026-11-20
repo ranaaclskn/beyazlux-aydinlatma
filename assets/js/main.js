@@ -13,6 +13,14 @@
   const typeName = id => (PROJECT_TYPES.find(t => t.id === id) || {}).name || '';
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
+  /* Fotoğraflar gorseller/ klasöründe WebP; her birinin telefon için -800 kopyası var
+     (araclar/gorsel-kucult.py ikisini birden üretir). Veride yalnız ana dosya yazılır. */
+  const IMG_DIR = 'gorseller/';
+  const photo = (file, alt, sizes) => {
+    const big = IMG_DIR + file, small = IMG_DIR + file.replace(/\.webp$/, '-800.webp');
+    return `<img src="${big}" srcset="${small} 800w, ${big} 1600w" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+  };
+
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
   const CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
@@ -59,9 +67,11 @@
   /* ---------- Ürün kartları ---------- */
   const productCard = p => `
     <article class="product-card reveal">
-      <div class="product-media ${p.tone === 'cool' ? 'is-cool' : ''}">
+      <div class="product-media ${p.gorsel ? 'has-photo' : p.tone === 'cool' ? 'is-cool' : ''}">
         ${p.badge ? `<span class="badge ${p.badge === 'Yeni' ? 'is-new' : ''}">${esc(p.badge)}</span>` : ''}
-        <span class="p-icon" aria-hidden="true">${ICONS[p.cat]}</span>
+        ${p.gorsel
+          ? photo(p.gorsel, p.name, '(max-width: 640px) 100vw, 300px')
+          : `<span class="p-icon" aria-hidden="true">${ICONS[p.cat]}</span>`}
       </div>
       <div class="product-body">
         <span class="product-cat">${esc(catName(p.cat))}</span>
@@ -118,12 +128,15 @@
   }
 
   /* ---------- Proje kartları & modal ---------- */
-  const scene = type => `<div class="scene scene--${type}"><span class="scene-obj o1"></span><span class="scene-obj o2"></span></div>`;
+  /* Fotoğraf varsa onu, yoksa mekân türüne göre çizilmiş ışık illüstrasyonunu gösterir */
+  const scene = (p, sizes = '(max-width: 640px) 100vw, 400px') => p.gorsel
+    ? `<div class="scene has-photo">${photo(p.gorsel, p.title, sizes)}</div>`
+    : `<div class="scene scene--${p.type}"><span class="scene-obj o1"></span><span class="scene-obj o2"></span></div>`;
   const projectCard = (p, i) => `
     <button type="button" class="project-card reveal" data-index="${i}" aria-haspopup="dialog">
       <div style="position:relative">
         <span class="tag">${esc(typeName(p.type))}</span>
-        ${scene(p.type)}
+        ${scene(p)}
       </div>
       <div class="project-info">
         <h3>${esc(p.title)}</h3>
@@ -143,7 +156,7 @@
     modal.setAttribute('aria-label', p.title);
     modal.innerHTML = `
       <button class="modal-close" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      ${scene(p.type)}
+      ${scene(p, '(max-width: 900px) 100vw, 880px')}
       <div class="modal-body">
         <span class="eyebrow">${esc(typeName(p.type))}</span>
         <h2>${esc(p.title)}</h2>
@@ -223,6 +236,10 @@
   const form = $('#contact-form');
   if (form) {
     const urun = params.get('urun');
+    if (params.get('konu') === 'katalog') {
+      form.subject.value = 'katalog';
+      form.message.value = 'Merhaba, güncel ürün kataloğunuzu e-posta ile almak istiyorum.\n\nFirma / proje: ';
+    }
     if (urun) {
       form.subject.value = 'teklif';
       form.message.value = `Merhaba, "${urun}" ürünü için fiyat teklifi almak istiyorum.\n\nAdet: \nProje / uygulama alanı: `;

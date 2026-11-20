@@ -3,6 +3,16 @@
    Ürünleri, kategorileri ve projeleri buradan düzenleyin.
    NOT: Aşağıdaki tüm ürün adları, değerler ve projeler
    ÖRNEK (taslak) verilerdir; gerçek bilgilerle değiştirin.
+
+   FOTOĞRAF EKLEME (ottopeyzaj ile aynı düzen):
+   1) Orijinali gorseller-orijinal/ klasörüne koyun (git'e girmez).
+   2) Ürün fotoğrafı: python3 araclar/urun-fotografi.py gorseller-orijinal/urunler/ gorseller/urunler/
+      → arka plan silinir, foto iyileştirilir; beyaz ürün koyu gri, siyah ürün açık gri zemine konur.
+      Proje / mekân fotoğrafı: python3 araclar/gorsel-kucult.py kaynak.jpg gorseller/projeler/ad.webp
+      → her ikisi de ad.webp (1600px) + ad-800.webp (telefon) üretir.
+   3) Kayda yalnız ana dosyayı yazın:  gorsel: 'urunler/aura-sarkit-40.webp'
+      Proje fotoğrafları için gorseller/projeler/ kullanılır.
+   Fotoğrafı olmayan kayıtta ikon / ışık illüstrasyonu gösterilir.
    ========================================================= */
 
 const ICONS = {

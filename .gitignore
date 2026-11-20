@@ -3,3 +3,6 @@ Thumbs.db
 .vscode/
 .idea/
 node_modules/
+
+# Orijinal büyük görseller (repoya girmez, web sürümleri gorseller/ içinde)
+gorseller-orijinal/
