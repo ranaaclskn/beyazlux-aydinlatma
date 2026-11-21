@@ -7,15 +7,17 @@
 
 // Mağaza adresi Google'daki işletme kaydıyla aynı yazılır
 const MAGAZA_ADRESI = "Bereketzade Mah., Okçumusa Cad., Erseven Han, 34421 Beyoğlu / İstanbul";
+const MERKEZ_ADRESI = "Altıntepsi Mah., Gaziosmanpaşa Sok. No: 75/A, Bayrampaşa / İstanbul";
 
 const FIRMA = {
   telefon: "0541 693 63 37",         // Instagram profili ve ürün afişlerinden
   whatsapp: "905416936337",          // Sadece rakam, ülke koduyla
   eposta: "info@beyazlux.com.tr",
   magazaAdresi: MAGAZA_ADRESI,
+  merkezAdresi: MERKEZ_ADRESI,
   // Birden fazla adres alt alta yazılır (\n yeni satır demek)
   adres: "Mağaza (Şişhane): " + MAGAZA_ADRESI + "\n" +
-         "Merkez ve üretim: Bayrampaşa / İstanbul",
+         "Merkez ve üretim (Bayrampaşa): " + MERKEZ_ADRESI,
   // "Yol tarifi" bağlantıları mağazayı Google Haritalar'da açar
   harita: "https://www.google.com/maps/search/?api=1&query=" +
           encodeURIComponent("Beyazlux Aydınlatma, Erseven Han, Okçumusa Caddesi, Bereketzade, 34421 Beyoğlu, İstanbul"),

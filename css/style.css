@@ -3020,6 +3020,7 @@ footer a:hover { color: var(--koyu); }
 
 .konum-adres strong { color: var(--koyu); font-weight: 600; }
 .konum-adres--orta { justify-content: center; text-align: center; }
+.konum-adres > span { flex-basis: 100%; }
 
 .harita {
   overflow: hidden;
