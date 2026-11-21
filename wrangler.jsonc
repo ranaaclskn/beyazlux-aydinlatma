@@ -1,0 +1,17 @@
+// Cloudflare Workers ayarı: site tamamen statik (HTML, CSS, JS, görseller), Worker kodu yok.
+// Yayınlamak:  npx wrangler@4 deploy
+// Adres: https://beyazlux.<hesap-alt-alanı>.workers.dev (müşteriye verilen önizleme linki)
+//
+// Gerçek alan adına geçerken:
+//   1. Alan adı Cloudflare hesabında "Active" olunca aşağıya routes eklenir:
+//      "routes": [{ "pattern": "beyazlux.com", "custom_domain": true }]
+//   2. _headers içindeki "X-Robots-Tag: noindex" satırı silinir (Google siteyi görebilsin).
+{
+  "name": "beyazlux",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true
+}

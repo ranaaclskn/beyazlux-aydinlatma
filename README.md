@@ -93,6 +93,21 @@ python3 -m http.server 5510
 
 Ardından http://localhost:5510 adresini açın (veriler `fetch` ile okunduğu için dosyayı doğrudan açmak çalışmaz).
 
+## Yayın (Cloudflare Workers)
+
+Önizleme adresi: https://beyazlux.ottopeyzaj1.workers.dev
+
+Site Cloudflare'de statik dosya olarak yayında (Worker kodu yok, ayarlar `wrangler.jsonc` içinde).
+Değişiklikten sonra güncellemek için proje klasöründe:
+
+```bash
+npx wrangler@4 deploy
+```
+
+- `.assetsignore`: yüklenmeyecek dosyalar (araçlar, orijinal görseller, `.venv`, README...).
+- `_headers`: güvenlik ve önbellek başlıkları. Önizleme sürecinde `X-Robots-Tag: noindex` var,
+  site Google'da çıkmaz. Gerçek alan adına geçince bu satır silinir ve `wrangler.jsonc`'ye `routes` eklenir.
+
 ## Yapılacaklar
 
 - [ ] Yeni ürünlerin fotoğrafları: BL.1060.P, BL.2263 sarkıt, tüp LED sarkıt, 8 duvar apliği

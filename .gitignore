@@ -9,3 +9,6 @@ gorseller-orijinal/
 
 # Python sanal ortamı (rembg ve yapay zekâ modeli burada)
 .venv/
+
+# Cloudflare Wrangler önbelleği
+.wrangler/

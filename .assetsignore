@@ -1,0 +1,14 @@
+# Cloudflare'e YÜKLENMEYECEK dosyalar (sitede herkese açık olmasın)
+.git
+.gitignore
+.assetsignore
+.wrangler
+.venv
+.claude
+.env*
+node_modules
+wrangler.jsonc
+README.md
+araclar
+gorseller-orijinal
+gorseller/KAYNAK.md

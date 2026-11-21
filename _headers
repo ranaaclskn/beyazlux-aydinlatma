@@ -1,0 +1,18 @@
+# Cloudflare'in her yanıta eklediği başlıklar
+
+/*
+  # Temel güvenlik başlıkları
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  # ÖNİZLEME: site henüz taslak, Google'da çıkmasın. Gerçek alan adına geçince bu satırı silin.
+  X-Robots-Tag: noindex
+
+# Fotoğraflar ve yazı tipleri tarayıcıda saklansın; tekrar gelen ziyaretçi yeniden indirmesin.
+# DİKKAT: bir fotoğrafı değiştirirken YENİ bir dosya adıyla ekleyin. Aynı adla değiştirilirse
+# daha önce gelmiş ziyaretçiler eskisini 30 güne kadar görmeye devam edebilir.
+/gorseller/*
+  Cache-Control: public, max-age=2592000
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
