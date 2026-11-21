@@ -5,20 +5,27 @@
 // Boş bırakılan bilgi sayfada görünmez (iletişim sayfasında satırı gizli kalır).
 // =========================================
 
+// Mağaza adresi Google'daki işletme kaydıyla aynı yazılır
+const MAGAZA_ADRESI = "Bereketzade Mah., Okçumusa Cad., Erseven Han, 34421 Beyoğlu / İstanbul";
+
 const FIRMA = {
   telefon: "0541 693 63 37",         // Instagram profili ve ürün afişlerinden
   whatsapp: "905416936337",          // Sadece rakam, ülke koduyla
-  eposta: "info@beyazlux.com.tr",    // TODO: doğru adres olduğunu kontrol edin (afişlerde web adresi www.beyazlux.com)
+  eposta: "info@beyazlux.com.tr",
+  magazaAdresi: MAGAZA_ADRESI,
   // Birden fazla adres alt alta yazılır (\n yeni satır demek)
-  adres: "Merkez ve üretim: Bayrampaşa / İstanbul\n" +
-         "Mağaza: Şişhane, Beyoğlu / İstanbul",
+  adres: "Mağaza (Şişhane): " + MAGAZA_ADRESI + "\n" +
+         "Merkez ve üretim: Bayrampaşa / İstanbul",
+  // "Yol tarifi" bağlantıları mağazayı Google Haritalar'da açar
+  harita: "https://www.google.com/maps/search/?api=1&query=" +
+          encodeURIComponent("Beyazlux Aydınlatma, Erseven Han, Okçumusa Caddesi, Bereketzade, 34421 Beyoğlu, İstanbul"),
   calismaSaatleri: "",
   instagram: "https://www.instagram.com/beyazluxlighting/",
   linkedin: "https://www.linkedin.com/services/page/b14799325494583366/",
 };
 
 // Bu alanlar bağlantıdır: yazısı (ör. "LinkedIn") kalır, sadece adresi doldurulur
-const BAGLANTI_ALANLARI = ["instagram", "linkedin"];
+const BAGLANTI_ALANLARI = ["instagram", "linkedin", "harita"];
 
 function firmaBilgileriniDoldur() {
   document.querySelectorAll("[data-firma]").forEach((alan) => {
@@ -80,7 +87,17 @@ function firmaIsaretlemesiEkle() {
   };
   if (FIRMA.telefon) bilgi.telephone = FIRMA.telefon;
   if (FIRMA.eposta) bilgi.email = FIRMA.eposta;
-  if (FIRMA.adres) bilgi.address = FIRMA.adres.split("\n");
+  if (FIRMA.magazaAdresi) {
+    bilgi.address = {
+      "@type": "PostalAddress",
+      streetAddress: "Bereketzade Mah., Okçumusa Cad., Erseven Han",
+      postalCode: "34421",
+      addressLocality: "Beyoğlu",
+      addressRegion: "İstanbul",
+      addressCountry: "TR",
+    };
+  }
+  if (FIRMA.harita) bilgi.hasMap = FIRMA.harita;
   const profiller = [FIRMA.instagram, FIRMA.linkedin].filter(Boolean);
   if (profiller.length) bilgi.sameAs = profiller;
 

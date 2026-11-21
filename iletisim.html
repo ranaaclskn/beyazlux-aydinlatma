@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Beyazlux Aydınlatma iletişim: Bayrampaşa merkez, Şişhane mağaza, e-posta ile katalog ve teklif talebi.">
+  <meta name="description" content="Beyazlux Aydınlatma iletişim: Şişhane mağazası (Erseven Han, Okçumusa Cad., Beyoğlu), Bayrampaşa merkez, e-posta ile katalog ve teklif talebi.">
   <title>İletişim | Beyazlux Aydınlatma</title>
   <link rel="icon" href="gorseller/logo/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="gorseller/logo/apple-touch-icon.png">
@@ -79,6 +79,10 @@
                 <dt>Adres</dt>
                 <dd data-firma="adres"></dd>
               </div>
+              <div data-firma-satiri>
+                <dt>Yol tarifi</dt>
+                <dd><a data-firma="harita" href="#harita" target="_blank" rel="noopener">Mağazayı Google Haritalar'da açın</a></dd>
+              </div>
               <div data-firma-satiri hidden>
                 <dt>Çalışma saatleri</dt>
                 <dd data-firma="calismaSaatleri"></dd>
@@ -152,6 +156,21 @@
           <p class="form-not">* ile işaretli alanların doldurulması zorunludur.</p>
         </form>
 
+      </div>
+    </section>
+
+    <!-- MAĞAZA HARİTASI: harita ziyaretçi bu bölüme inince yüklenir (loading="lazy") -->
+    <section class="bolum bolum--beyaz" id="harita">
+      <div class="kapsayici">
+        <div class="bolum-baslik">
+          <span class="ust-yazi">Mağazamız</span>
+          <h2>Şişhane'de, aydınlatma çarşısının içinde</h2>
+          <p>Bereketzade Mah., Okçumusa Cad., Erseven Han, 34421 Beyoğlu / İstanbul. Ürünleri yerinde görmek ve ışığını denemek için bekleriz.</p>
+        </div>
+        <div class="harita">
+          <iframe src="https://www.google.com/maps?q=Beyazlux%20Ayd%C4%B1nlatma%2C%20Erseven%20Han%2C%20Ok%C3%A7umusa%20Caddesi%2C%20Bereketzade%2C%2034421%20Beyo%C4%9Flu%2C%20%C4%B0stanbul&amp;output=embed" title="Beyazlux Aydınlatma Şişhane mağazasının haritadaki yeri" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="harita-dugme"><a class="dugme" data-firma="harita" href="https://www.google.com/maps/search/?api=1&amp;query=Beyazlux%20Ayd%C4%B1nlatma%2C%20Erseven%20Han%2C%20Ok%C3%A7umusa%20Caddesi%2C%20Bereketzade%2C%2034421%20Beyo%C4%9Flu%2C%20%C4%B0stanbul" target="_blank" rel="noopener">Yol tarifi alın</a></p>
       </div>
     </section>
 

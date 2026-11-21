@@ -95,8 +95,7 @@ Ardından http://localhost:5510 adresini açın (veriler `fetch` ile okunduğu i
 
 ## Yapılacaklar
 
-- [ ] `js/script.js` → `FIRMA`: e-postanın doğruluğu (afişlerde web adresi www.beyazlux.com), tam adresler
-  (telefon, WhatsApp, Instagram ve LinkedIn Instagram/LinkedIn hesaplarından eklendi)
+- [ ] `js/script.js` → `FIRMA`: Bayrampaşa merkezinin tam adresi (e-posta ve Şişhane mağaza adresi doğrulandı)
 - [ ] Yeni ürünlerin fotoğrafları: BL.1060.P, BL.2263 sarkıt, tüp LED sarkıt, 8 duvar apliği
 - [ ] Hegzagon Lineer Armatür (LinkedIn'de var): fotoğraf ve bilgiler gelince ürünlere ekle
 - [ ] Ürün kodları ve teknik değerler (`veri/urunler.json`)
