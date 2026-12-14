@@ -1,10 +1,10 @@
-# Siteyi Cloudflare'e yayınlar (ottopeyzaj ile aynı düzen). Hangi siteye gideceğini dalın adı belirler:
-#   development ile başlayan dallar -> deneme sitesi  https://beyazlux-dev.ottopeyzaj1.workers.dev
-#   production ile başlayan dallar  -> müşteri sitesi https://beyazlux.ottopeyzaj1.workers.dev
+# Siteyi Cloudflare'e yayınlar. Hangi siteye gideceğini dalın adı belirler:
+#   development ile başlayan dallar -> deneme sitesi  https://beyazlux-dev.<hesap-adı>.workers.dev
+#   production ile başlayan dallar  -> müşteri sitesi https://beyazlux.<hesap-adı>.workers.dev
 # Diğer dallara (main dahil) push yayın başlatmaz.
 # GitHub'da Actions > "Cloudflare'e yayınla" > "Run workflow" ile bu dallardan elle de çalıştırılabilir.
 #
-# Gerekli GitHub secret'ları (Settings > Secrets and variables > Actions), ottopeyzaj'dakilerle aynı değerler:
+# Gerekli GitHub secret'ları (Settings > Secrets and variables > Actions), Beyazlux'un kendi Cloudflare hesabından:
 #   CLOUDFLARE_API_TOKEN   Cloudflare'de "Edit Cloudflare Workers" şablonuyla oluşturulan token
 #   CLOUDFLARE_ACCOUNT_ID  Cloudflare hesap kimliği
 
@@ -32,7 +32,6 @@ jobs:
     # GitHub'da Deployments bölümünde hangi siteye gittiği görünsün
     environment:
       name: ${{ startsWith(github.ref_name, 'production') && 'production' || 'development' }}
-      url: ${{ startsWith(github.ref_name, 'production') && 'https://beyazlux.ottopeyzaj1.workers.dev' || 'https://beyazlux-dev.ottopeyzaj1.workers.dev' }}
     steps:
       # Dal adına göre wrangler komutunu seçer; elle başka bir daldan çalıştırılırsa durur
       - name: Ortamı belirle

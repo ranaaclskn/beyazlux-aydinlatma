@@ -1,7 +1,7 @@
 # Beyazlux Aydınlatma — Web Sitesi
 
 Beyazlux Aydınlatma (2012, İstanbul) kurumsal web sitesi. Merkez ve üretim Bayrampaşa'da, mağaza Şişhane'de;
-katalog talepleri e-posta ile alınır. Sayfa düzeni ve kod yapısı **ottopeyzaj.com** sitesiyle aynıdır; görünüm ise aydınlatma markasına göredir:
+katalog talepleri e-posta ile alınır. Görünüm aydınlatma markasına göredir:
 sıcak beyaz zeminler, ışık rengi (amber) vurgular, logodaki yeşil düğmeler ve kırmızı-yeşil-mavi noktalar,
 modern düz yazı tipi (Inter).
 
@@ -96,17 +96,17 @@ Ardından http://localhost:5510 adresini açın (veriler `fetch` ile okunduğu i
 ## Dallar ve yayın (Cloudflare Workers)
 
 Site Cloudflare'de statik dosya olarak yayında (Worker kodu yok, ayarlar `wrangler.jsonc` içinde).
-Yayın ottopeyzaj'daki gibi GitHub Actions ile otomatik (`.github/workflows/yayinla.yml`):
+Yayın GitHub Actions ile otomatik (`.github/workflows/yayinla.yml`):
 
 | Dal | Ne olur? |
 |---|---|
 | `main` | Ana kod. Push yayın başlatmaz. |
-| `development*` | Push → deneme sitesi https://beyazlux-dev.ottopeyzaj1.workers.dev |
-| `production*` | Push → müşteri sitesi https://beyazlux.ottopeyzaj1.workers.dev |
+| `development*` | Push → deneme sitesi https://beyazlux-dev.<hesap-adı>.workers.dev |
+| `production*` | Push → müşteri sitesi https://beyazlux.<hesap-adı>.workers.dev |
 
 Yayından önce `veri/*.json` dosyaları kontrol edilir; bozuksa yayın yapılmaz.
 
-Gerekli GitHub secret'ları (ottopeyzaj'dakiyle aynı değerler): `CLOUDFLARE_API_TOKEN`
+Gerekli GitHub secret'ları (Beyazlux'un kendi Cloudflare hesabından): `CLOUDFLARE_API_TOKEN`
 ("Edit Cloudflare Workers" şablonu), `CLOUDFLARE_ACCOUNT_ID`.
 Elle yayın: GitHub → Actions → "Cloudflare'e yayınla" → Run workflow (yalnız development / production dallarından).
 
@@ -123,4 +123,4 @@ Elle yayın: GitHub → Actions → "Cloudflare'e yayınla" → Run workflow (ya
 - [ ] Gerçek projeler ve fotoğrafları (`veri/projeler.json`, `gorseller/projeler/`)
 - [ ] KVKK aydınlatma metni (`kvkk.html`)
 - [ ] Form için sunucu (şimdilik talep ziyaretçinin e-posta programında hazırlanıyor)
-- [x] Yayın: ottopeyzaj gibi Cloudflare + GitHub Actions (alan adı hâlâ bekliyor)
+- [ ] Yayın: Beyazlux'un kendi Cloudflare hesabı + GitHub Actions (secret'lar ve alan adı bekliyor)
