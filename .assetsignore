@@ -1,5 +1,6 @@
 # Cloudflare'e YÜKLENMEYECEK dosyalar (sitede herkese açık olmasın)
 .git
+.github
 .gitignore
 .assetsignore
 .wrangler

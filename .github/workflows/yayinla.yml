@@ -1,0 +1,88 @@
+# Siteyi Cloudflare'e yayınlar (ottopeyzaj ile aynı düzen). Hangi siteye gideceğini dalın adı belirler:
+#   development ile başlayan dallar -> deneme sitesi  https://beyazlux-dev.ottopeyzaj1.workers.dev
+#   production ile başlayan dallar  -> müşteri sitesi https://beyazlux.ottopeyzaj1.workers.dev
+# Diğer dallara (main dahil) push yayın başlatmaz.
+# GitHub'da Actions > "Cloudflare'e yayınla" > "Run workflow" ile bu dallardan elle de çalıştırılabilir.
+#
+# Gerekli GitHub secret'ları (Settings > Secrets and variables > Actions), ottopeyzaj'dakilerle aynı değerler:
+#   CLOUDFLARE_API_TOKEN   Cloudflare'de "Edit Cloudflare Workers" şablonuyla oluşturulan token
+#   CLOUDFLARE_ACCOUNT_ID  Cloudflare hesap kimliği
+
+name: Cloudflare'e yayınla
+
+on:
+  push:
+    branches:
+      - "development**"
+      - "production**"
+  workflow_dispatch:
+
+# Aynı siteye aynı anda iki yayın gitmesin; yenisi gelince eskisi iptal edilir
+concurrency:
+  group: yayin-${{ startsWith(github.ref_name, 'production') && 'production' || 'development' }}
+  cancel-in-progress: true
+
+# Bu iş sadece kodu okuyabilir, repoda bir şey değiştiremez
+permissions:
+  contents: read
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    # GitHub'da Deployments bölümünde hangi siteye gittiği görünsün
+    environment:
+      name: ${{ startsWith(github.ref_name, 'production') && 'production' || 'development' }}
+      url: ${{ startsWith(github.ref_name, 'production') && 'https://beyazlux.ottopeyzaj1.workers.dev' || 'https://beyazlux-dev.ottopeyzaj1.workers.dev' }}
+    steps:
+      # Dal adına göre wrangler komutunu seçer; elle başka bir daldan çalıştırılırsa durur
+      - name: Ortamı belirle
+        id: ortam
+        run: |
+          case "$GITHUB_REF_NAME" in
+            production*)  echo "komut=deploy" >> "$GITHUB_OUTPUT" ;;
+            development*) echo "komut=deploy --env development" >> "$GITHUB_OUTPUT" ;;
+            *)
+              echo "::error::Yayın sadece development veya production ile başlayan dallardan yapılır (bu dal: $GITHUB_REF_NAME)."
+              exit 1
+              ;;
+          esac
+
+      - name: Kodu indir
+        uses: actions/checkout@v5
+
+      - name: Node kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Ürün/proje verisinde virgül hatası varsa site boş açılır; öyleyse yayın yapılmaz
+      - name: Veri dosyalarını kontrol et
+        run: |
+          for f in veri/*.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || { echo "::error::$f bozuk (JSON okunamadı)."; exit 1; }
+          done
+          echo "Veri dosyaları sağlam."
+
+      # Token'ın kendisini göstermeden yanlış yapıştırılıp yapıştırılmadığını kontrol eder
+      - name: Token biçimini kontrol et
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          echo "Token uzunluğu: ${#TOKEN}"
+          if [[ -z "$TOKEN" ]]; then
+            echo "::error::CLOUDFLARE_API_TOKEN boş. GitHub > Settings > Secrets and variables > Actions'tan ekleyin."
+            exit 1
+          fi
+          if [[ "$TOKEN" =~ [^A-Za-z0-9_-] ]]; then
+            echo "::error::Token'da boşluk, satır sonu ya da token dışı bir karakter var. Cloudflare'deki Copy düğmesiyle kopyalayıp tekrar ekleyin."
+            exit 1
+          fi
+
+      - name: Cloudflare'e yükle
+        uses: cloudflare/wrangler-action@v3
+        with:
+          # Sürüm yazılmazsa eski Wrangler 3 kurulur ve wrangler.jsonc dosyasını okuyamaz
+          wranglerVersion: "4.152.0"
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: ${{ steps.ortam.outputs.komut }}

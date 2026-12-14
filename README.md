@@ -93,20 +93,27 @@ python3 -m http.server 5510
 
 Ardından http://localhost:5510 adresini açın (veriler `fetch` ile okunduğu için dosyayı doğrudan açmak çalışmaz).
 
-## Yayın (Cloudflare Workers)
-
-Önizleme adresi: https://beyazlux.ottopeyzaj1.workers.dev
+## Dallar ve yayın (Cloudflare Workers)
 
 Site Cloudflare'de statik dosya olarak yayında (Worker kodu yok, ayarlar `wrangler.jsonc` içinde).
-Değişiklikten sonra güncellemek için proje klasöründe:
+Yayın ottopeyzaj'daki gibi GitHub Actions ile otomatik (`.github/workflows/yayinla.yml`):
 
-```bash
-npx wrangler@4 deploy
-```
+| Dal | Ne olur? |
+|---|---|
+| `main` | Ana kod. Push yayın başlatmaz. |
+| `development*` | Push → deneme sitesi https://beyazlux-dev.ottopeyzaj1.workers.dev |
+| `production*` | Push → müşteri sitesi https://beyazlux.ottopeyzaj1.workers.dev |
 
-- `.assetsignore`: yüklenmeyecek dosyalar (araçlar, orijinal görseller, `.venv`, README...).
+Yayından önce `veri/*.json` dosyaları kontrol edilir; bozuksa yayın yapılmaz.
+
+Gerekli GitHub secret'ları (ottopeyzaj'dakiyle aynı değerler): `CLOUDFLARE_API_TOKEN`
+("Edit Cloudflare Workers" şablonu), `CLOUDFLARE_ACCOUNT_ID`.
+Elle yayın: GitHub → Actions → "Cloudflare'e yayınla" → Run workflow (yalnız development / production dallarından).
+
+- `.assetsignore`: yüklenmeyecek dosyalar (araçlar, orijinal görseller, `.github`, README...).
 - `_headers`: güvenlik ve önbellek başlıkları. Önizleme sürecinde `X-Robots-Tag: noindex` var,
-  site Google'da çıkmaz. Gerçek alan adına geçince bu satır silinir ve `wrangler.jsonc`'ye `routes` eklenir.
+  site Google'da çıkmaz. Gerçek alan adına geçince canlı adres için bu satır kaldırılır ve
+  `wrangler.jsonc`'ye `routes` eklenir.
 
 ## Yapılacaklar
 
@@ -116,4 +123,4 @@ npx wrangler@4 deploy
 - [ ] Gerçek projeler ve fotoğrafları (`veri/projeler.json`, `gorseller/projeler/`)
 - [ ] KVKK aydınlatma metni (`kvkk.html`)
 - [ ] Form için sunucu (şimdilik talep ziyaretçinin e-posta programında hazırlanıyor)
-- [ ] Yayın: ottopeyzaj gibi Cloudflare (alan adı, `_headers`, `.assetsignore`)
+- [x] Yayın: ottopeyzaj gibi Cloudflare + GitHub Actions (alan adı hâlâ bekliyor)

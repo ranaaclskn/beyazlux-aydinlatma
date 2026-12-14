@@ -1,11 +1,14 @@
 // Cloudflare Workers ayarı: site tamamen statik (HTML, CSS, JS, görseller), Worker kodu yok.
-// Yayınlamak:  npx wrangler@4 deploy
-// Adres: https://beyazlux.<hesap-alt-alanı>.workers.dev (müşteriye verilen önizleme linki)
+// Yayın GitHub Actions ile otomatik (bkz. .github/workflows/yayinla.yml), ottopeyzaj ile aynı düzen:
+//   production  -> "beyazlux" worker'ı      https://beyazlux.ottopeyzaj1.workers.dev (müşteri linki)
+//   development -> "beyazlux-dev" worker'ı  https://beyazlux-dev.ottopeyzaj1.workers.dev (deneme)
+// Elle yayın gerekirse:  npx wrangler@4 deploy   /   npx wrangler@4 deploy --env development
 //
 // Gerçek alan adına geçerken:
-//   1. Alan adı Cloudflare hesabında "Active" olunca aşağıya routes eklenir:
+//   1. Alan adı Cloudflare hesabında "Active" olunca üst seviyeye routes eklenir:
 //      "routes": [{ "pattern": "beyazlux.com", "custom_domain": true }]
-//   2. _headers içindeki "X-Robots-Tag: noindex" satırı silinir (Google siteyi görebilsin).
+//   2. _headers içindeki "X-Robots-Tag: noindex" satırı yalnız canlı adres için kaldırılır
+//      (deneme sitesi Google'da çıkmamalı).
 {
   "name": "beyazlux",
   "compatibility_date": "2026-10-01",
@@ -13,5 +16,11 @@
     "directory": ".",
     "not_found_handling": "404-page"
   },
-  "workers_dev": true
+  "workers_dev": true,
+  "env": {
+    "development": {
+      "name": "beyazlux-dev",
+      "workers_dev": true
+    }
+  }
 }
