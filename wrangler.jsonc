@@ -1,7 +1,7 @@
 // Cloudflare Workers ayarı: site tamamen statik (HTML, CSS, JS, görseller), Worker kodu yok.
 // Yayın GitHub Actions ile otomatik (bkz. .github/workflows/yayinla.yml):
-//   production  -> "beyazlux" worker'ı      https://beyazlux.<hesap-adı>.workers.dev (müşteri linki)
-//   development -> "beyazlux-dev" worker'ı  https://beyazlux-dev.<hesap-adı>.workers.dev (deneme)
+//   production  -> "beyazlux" worker'ı      https://beyazlux.beyazlux.workers.dev (müşteri linki)
+//   development -> "beyazlux-dev" worker'ı  https://beyazlux-dev.beyazlux.workers.dev (deneme)
 // Elle yayın gerekirse:  npx wrangler@4 deploy   /   npx wrangler@4 deploy --env development
 //
 // Gerçek alan adına geçerken:

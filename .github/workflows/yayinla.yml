@@ -1,6 +1,6 @@
 # Siteyi Cloudflare'e yayınlar. Hangi siteye gideceğini dalın adı belirler:
-#   development ile başlayan dallar -> deneme sitesi  https://beyazlux-dev.<hesap-adı>.workers.dev
-#   production ile başlayan dallar  -> müşteri sitesi https://beyazlux.<hesap-adı>.workers.dev
+#   development ile başlayan dallar -> deneme sitesi  https://beyazlux-dev.beyazlux.workers.dev
+#   production ile başlayan dallar  -> müşteri sitesi https://beyazlux.beyazlux.workers.dev
 # Diğer dallara (main dahil) push yayın başlatmaz.
 # GitHub'da Actions > "Cloudflare'e yayınla" > "Run workflow" ile bu dallardan elle de çalıştırılabilir.
 #

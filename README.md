@@ -101,8 +101,8 @@ Yayın GitHub Actions ile otomatik (`.github/workflows/yayinla.yml`):
 | Dal | Ne olur? |
 |---|---|
 | `main` | Ana kod. Push yayın başlatmaz. |
-| `development*` | Push → deneme sitesi https://beyazlux-dev.<hesap-adı>.workers.dev |
-| `production*` | Push → müşteri sitesi https://beyazlux.<hesap-adı>.workers.dev |
+| `development*` | Push → deneme sitesi https://beyazlux-dev.beyazlux.workers.dev |
+| `production*` | Push → müşteri sitesi https://beyazlux.beyazlux.workers.dev |
 
 Yayından önce `veri/*.json` dosyaları kontrol edilir; bozuksa yayın yapılmaz.
 
